@@ -31,7 +31,7 @@ User Stories
 
         Then the user will be redirected to fever mode recording page.
 
-    - Sprint 3
+    - Iteration :  Sprint 3
 ### Feature 2: Show Current Fever Time information
     - Actor : User
     - Preconditions : Logged in, Recording Fever time
@@ -51,7 +51,7 @@ User Stories
 
         Then the user can see real time image from the camera source in popup.
 
-    - Sprint 3
+    - Iteration : Sprint 3
 
 ### Feature 3: Distraction Detecting Alarm
     - Actor : User
@@ -72,7 +72,7 @@ User Stories
 
         Then the user can see warning message in popup.
 
-    - Sprint 3
+    - Iteration : Sprint 3
 
 ### Feature 4: End Recording of Fever Time
     - Actor : User
@@ -99,7 +99,7 @@ User Stories
 
         Then the user is redirects to go fever page.
 
-    - Sprint 3
+    - Iteration : Sprint 3
 
 ### Feature 5: View past fever time records
     - Actors : User
@@ -118,7 +118,7 @@ User Stories
 
         Then the Cumulative Bar Graph change the time unit to Day/Week/Month respectively. And the user can view total fever time per Day/Week/Month.
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 6: View Group Info
     - Actors : User
@@ -136,7 +136,7 @@ User Stories
 
         Then I can view Group leaderboard and comment section
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 7: View Social List
     - Actors : User
@@ -160,7 +160,7 @@ User Stories
 
         Then the user can view all friend requests
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 8:  Send Friend Invitation
     - Actor : User
@@ -190,7 +190,7 @@ User Stories
 
         And now they are visible in leaderboard by me but not affecting other group members view
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 9:  Delete Friend
     - Actor : User
@@ -216,7 +216,7 @@ User Stories
 
         Then popup disappears and friend list is unchanged
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 10: Leave Group
     - Actor : User
@@ -241,7 +241,7 @@ User Stories
 
         Then Popup disappears.
 
-    - Sprint 5
+    - Iteration : Sprint 5
 
 ### Feature 11: Send Group invitation
     - Actor : User
@@ -270,7 +270,7 @@ User Stories
 
         Then Friend joins group, and group is added to friend's group list and friend's info is included to group leaderboard
 
-    - Sprint 5
+    - Iteration : Sprint 5
 
     - Feature 12:  Make New Group
     - Actor : User
@@ -294,7 +294,7 @@ User Stories
 
         Then the group is made and redirected to new group detail page
 
-    - Sprint 4
+    - Iteration : Sprint 4
 
 ### Feature 13: Group Leaderboard
     - Actor : User
@@ -312,7 +312,7 @@ User Stories
 
         Then I can view Leaderboard for the group which can be ordered by either total fever time or concentration percentage for those above cutoff time showing member's ID
 
-    - Sprint 5
+    - Iteration : Sprint 5
 
 ### Feature 14: Add Group Comment
     - Actor : User
@@ -330,7 +330,7 @@ User Stories
 
         Then comment is added to past comments.
 
-    - Sprint 5
+    - Iteration : Sprint 5
 
 ### Feature 15: User login
     - Actor : User not logged in
@@ -359,7 +359,7 @@ User Stories
 
     And get permission to access my personal information 
 
-    - Sprint 2
+    - Iteration : Sprint 2
 
 ### Feature 16: User logout
     - Actor : Users logged in
@@ -379,7 +379,7 @@ User Stories
 
         And all authentication information is removed from the application.
 
-    - Sprint 2
+    - Iteration : Sprint 2
 
 ### Feature 17: Sign-up
     - Actor : Possible users without account
@@ -399,7 +399,7 @@ User Stories
 
         And I am redirected to root page with logged in status.
 
-    - Sprint 2
+    - Iteration : Sprint 2
 
 ### Feature 18: Delete the account
     - Actor : User
@@ -428,7 +428,7 @@ User Stories
 
         And I go back to main page.
 
-    - Sprint 2
+    - Iteration : Sprint 2
 
 ### Feature 19: Changing User information
     - Actors : User
@@ -448,7 +448,7 @@ User Stories
 
         Then "information is changed" message will be shown as popup and all user information will be updated
 
-    - Sprint 3
+    - Iteration : Sprint 3
 
 User Interface Requirements
 ============
