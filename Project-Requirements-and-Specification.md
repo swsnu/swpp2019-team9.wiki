@@ -45,7 +45,8 @@ User Stories
                motivational Quotes, last taken image of user and average fever rate 
                of last 10 min using emoji.
 
-        2. There is show camera button when pressed show real time image taken from camera.
+        2. There is show camera button when pressed show real time image 
+               taken from camera.
 
     - Exception: When image source is lost.
     - Acceptance Test:
@@ -124,7 +125,8 @@ User Stories
 
         When the user click Daily/Weekly/Monthly option 
 
-        Then the Cumulative Bar Graph change the time unit to Day/Week/Month respectively. 
+        Then the Cumulative Bar Graph change the time unit 
+            to Day/Week/Month respectively. 
         
         And the user can view total fever time per Day/Week/Month.
 
@@ -158,7 +160,8 @@ User Stories
     - Trigger : Social tab is clicked
     - Scenario :
         1. Social tab page shows the user's friend list and group list.
-        2. Also the user can use friend invitation and deletion, making a group on this page. 
+        2. Also the user can use friend invitation and deletion
+                making a group on this page. 
     - Exception: When the user is not in any group or has no friends
     - Acceptance Test:
 
@@ -465,7 +468,8 @@ User Stories
         2. ID is already filled with current ID and unchangeable.
         3. Nickname is already filled with current nickname and is changeable.
         4. Password and Password Confirm is empty block.
-    - Exceptions: The user doesn't fill all field. Password and Password Confirm is different.
+    - Exceptions: When the user doesn't fill all field. 
+                  When password and password Confirm is different.
     - Acceptance Test:
 
         Given the user filled all field.
