@@ -264,7 +264,8 @@ User Stories
     - Preconditions : User is logged in , in a group and on group detail page
     - Trigger : User clicks add group member button
     - Scenario:
-        1. When the user clicks add group member then popup shows list of friends not in the group
+        1. When the user clicks add group member then popup shows 
+                list of friends not in the group
         2. The user can select one of the friend in the list to send invitation.
     - Exception:
 
