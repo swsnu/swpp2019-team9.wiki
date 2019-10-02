@@ -272,7 +272,7 @@ User Stories
 
     - Iteration : Sprint 5
 
-    - Feature 12:  Make New Group
+### Feature 12:  Make New Group
     - Actor : User
     - Precondition : the user is logged in and in a group
     - Trigger : User presses make group button
