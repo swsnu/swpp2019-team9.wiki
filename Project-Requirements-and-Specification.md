@@ -452,5 +452,4 @@ User Stories
 
 User Interface Requirements
 ============
-(https://user-images.githubusercontent.com/47180088/66024454-de290f80-e52e-11e9-827e-9c35f74ea749.png)
-[](https://www.notion.so/706b1dd7df7c4f018a3974f0cd7b44f9#8a05b5d4e20940b89ffc322da74f37e2)
+![Alt text](https://user-images.githubusercontent.com/47180088/66024454-de290f80-e52e-11e9-827e-9c35f74ea749.png)
