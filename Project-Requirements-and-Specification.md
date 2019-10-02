@@ -138,7 +138,8 @@ User Stories
         1. User can view group leaderboard and comment section.
         2. Group leaderboard displays sorted nicknames and fever time in descending 
                order of fever time. 
-    - Exception: Change in group information not affecting user's view due to delayed propagation
+    - Exception: Change in group information not affecting user's view 
+                     due to delayed propagation
     - Acceptance test:
 
         Given I am logged in to the site and a member of a group
@@ -157,7 +158,7 @@ User Stories
     - Trigger : Social tab is clicked
     - Scenario :
         1. Social tab page shows the user's friend list and group list.
-        2. Also the user can use friend invitation, friend deletion, making a group on this page. 
+        2. Also the user can use friend invitation and deletion, making a group on this page. 
     - Exception: When the user is not in any group or has no friends
     - Acceptance Test:
 
@@ -203,7 +204,7 @@ User Stories
 
         Then that user is added to my friend list and I am added to his/her friend list
 
-        And now they are visible in leaderboard by me but not affecting other group members view
+        And now they are visible in leaderboard.
 
     - Iteration : Sprint 4
 
@@ -263,8 +264,8 @@ User Stories
     - Preconditions : User is logged in , in a group and on group detail page
     - Trigger : User clicks add group member button
     - Scenario:
-        1. When the user clicks add group member then popup shows friend list which is not in the group
-        2. The user can select one of the friend in the list and that friend is a member of the group.
+        1. When the user clicks add group member then popup shows list of friends not in the group
+        2. The user can select one of the friend in the list to send invitation.
     - Exception:
 
         When friend already joined the group
@@ -281,7 +282,7 @@ User Stories
 
         Then popup shows friend list which is not in the group
 
-        When the user select one of friends in friend list, the friend is possible to join the group
+        When the user select one of friends in friend list.
 
         Then Friend joins group, and group is added to friend's group list 
 
@@ -296,7 +297,8 @@ User Stories
     - Scenario
         1. The page displays all the group that user is in
         2. On left side page shows all friend of user and new friend invitation
-    - Exception: When there is another group with same name, When maximum number of group is reached for user
+    - Exception: When there is another group with same name. 
+                 When maximum number of group is reached for user
     - Acceptance Test:
 
         Given user is logged in and user's group is below maximum number of group possible
@@ -320,7 +322,8 @@ User Stories
     - Trigger : User click group name in groups page
     - Scenario:
         1. The page display list of groups that the user is a member of.
-        2. Beside group name there is ID of group member with longest fever time duration for the week
+        2. Beside group name there is ID of group member 
+                  with longest fever time duration for the week
     - Exception : When all group members haven't studied.
     - Acceptance test:
 
@@ -409,7 +412,8 @@ User Stories
         2. The page has two checkboxes for agreement for Terms of Use 
                and Collect and use of personal information
     - Exception : When ID already exists. Password doesn't meet requirements. 
-                       Password and password confirm is different. Not all Check boxes are checked.
+                  When Password and password confirm is different. 
+                  When Not all Check boxes are checked.
     - Acceptance test
 
         Given the customer has filled all fields appropriately and checked all checkboxes.
@@ -467,7 +471,9 @@ User Stories
 
         When the user presses confirm change button.
 
-        Then "information is changed" message will be shown as popup and all user information will be updated
+        Then "information is changed" message will be shown as popup 
+
+        And all user information will be updated
 
     - Iteration : Sprint 3
 
