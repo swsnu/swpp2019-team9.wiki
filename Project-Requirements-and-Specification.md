@@ -24,7 +24,8 @@ User Stories
     - Scenario:
         1. The page takes goal time as input
         2. There is choice of category.
-    - Exception: When user left goal time empty or with negative value  or category is not selected.
+    - Exception: When user left goal time empty or with negative value 
+                 or category is not selected.
     - Acceptance Test:
 
         Given the user has filled goal time with positive integer and category is selected
