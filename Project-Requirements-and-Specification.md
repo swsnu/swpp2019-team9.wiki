@@ -1,5 +1,7 @@
 Change history
 ============
+Rev. 1.0 2019-10-02 - initial version
+
 Project Abstract
 ==============
 Modern Society is full of distractions, and because of them many individuals fail to totally dive into their tasks as they planned to. ‘Fever Time’ keeps track of how long a user intended to work, and checks the user's work efficiency and duration.  Our software uses machine learning technology to identify and keep track of user behavior while they were in ‘fever mode’. It checks whether the user was out of the desk, sleeping, playing around, or truly concentrated on the work. ‘Fever time’ also includes several additional features to help users become motivated and dive into their tasks. It stores data for the users to observe their past daily records, which will give them an objective evaluation on how they have been doing. ‘Fever time’ also includes friend list and group formation. By this feature, we encourage users who prefer studying in groups to share their daily records with their group members, and study in a more motivating and joyful environment. Every group has a leaderboard, ranking members in the order of their true work time, and we expect that this would make a competitive environment. This competitional feature would give fun and stimulation to each of the group members to truly concentrate on their tasks
