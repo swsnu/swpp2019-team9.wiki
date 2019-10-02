@@ -136,13 +136,16 @@ User Stories
     - Trigger: A group in the group list is clicked
     - Scenario:
         1. User can view group leaderboard and comment section.
-        2. Group leaderboard displays sorted nicknames and fever time in descending order of fever time. 
+        2. Group leaderboard displays sorted nicknames and fever time in descending 
+               order of fever time. 
     - Exception: Change in group information not affecting user's view due to delayed propagation
     - Acceptance test:
 
         Given I am logged in to the site and a member of a group
 
-        When I click on group in group list Then I get moved to group info page only accessible to group member
+        When I click on group in group list 
+
+        Then I get moved to group info page only accessible to group member
 
         Then I can view Group leaderboard and comment section
 
@@ -178,8 +181,9 @@ User Stories
     - Trigger : When the user click add friend button
     - Scenario :
         1. The user type ID of a friend and press send invitation.
-        2. That ID is added to friending list and The user ID is also added his/her friending list.
-        3. After the other user accept invitation, They will be a friend each other.
+        2. That ID is added to friending list
+        3. The user ID is also added his/her friending list.
+        4. After the other user accept invitation, They will be a friend each other.
     - Exception
 
         When user try to add already friended user 
@@ -192,7 +196,8 @@ User Stories
 
         When I press add friend and type ID of a friend and press send invitation
 
-        Then invitation is sent to typed ID and that ID is added to friending list of mine and I'm added to his/her friending list
+        Then invitation is sent to typed ID and that ID is added to friending list 
+             of mine and I'm added to his/her friending list
 
         When invitation is accepted by other user 
 
@@ -278,7 +283,9 @@ User Stories
 
         When the user select one of friends in friend list, the friend is possible to join the group
 
-        Then Friend joins group, and group is added to friend's group list and friend's info is included to group leaderboard
+        Then Friend joins group, and group is added to friend's group list 
+
+        And friend's info is included to group leaderboard
 
     - Iteration : Sprint 5
 
@@ -296,7 +303,8 @@ User Stories
 
         When user click make group button
 
-        Then Popup shows up with field to type title and list of users friend that user can click and select
+        Then Popup shows up with field to type title and list of users friend 
+             that user can click and select
 
         Given user type non-duplicate name for the group
 
@@ -320,7 +328,8 @@ User Stories
 
         When I click group name in group list 
 
-        Then I can view Leaderboard for the group which can be ordered by either total fever time or concentration percentage for those above cutoff time showing member's ID
+        Then I can view Leaderboard for the group which can be ordered by either 
+             total fever time or concentration percentage showing member's ID
 
     - Iteration : Sprint 5
 
@@ -397,8 +406,10 @@ User Stories
     - Trigger : When sign-up button is clicked
     - Scenario
         1. The page has four input blocks for ID, NickName, Password, Password Confirm.
-        2. The page has two checkboxes for agreement for Terms of Use and Collect and use of personal information
-    - Exception : When ID already exists. Password doesn't meet requirements. Password and password confirm is different. Not all Check boxes are checked.
+        2. The page has two checkboxes for agreement for Terms of Use 
+               and Collect and use of personal information
+    - Exception : When ID already exists. Password doesn't meet requirements. 
+                       Password and password confirm is different. Not all Check boxes are checked.
     - Acceptance test
 
         Given the customer has filled all fields appropriately and checked all checkboxes.
