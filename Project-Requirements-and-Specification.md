@@ -24,8 +24,8 @@ User Stories
     - Scenario:
         1. The page takes goal time as input
         2. There is choice of category.
-    - Exception: When user left goal time empty or with negative value 
-                 or category is not selected.
+    - Exception: When user left goal time empty or filled with negative value 
+                      or category is not selected.
     - Acceptance Test:
 
         Given the user has filled goal time with positive integer and category is selected
@@ -41,7 +41,9 @@ User Stories
     - Triggers : User is redirected to fever mode recording page.
     - Scenario:
 
-        1. The page displays Fever time duration of current session, random motivational Quotes, last taken image of user and average fever rate of last 10 min using emoji.
+        1. The page displays Fever time duration of current session, random 
+               motivational Quotes, last taken image of user and average fever rate 
+               of last 10 min using emoji.
 
         2. There is show camera button when pressed show real time image taken from camera.
 
@@ -71,7 +73,8 @@ User Stories
 
         Given user is recording fevermode and Alarm is on.
 
-        When the user is distracted by using phone or looking radically away from study zone (predefined zone where task is thought to be conducted )
+        When the user is distracted by using phone or looking radically away 
+             from study zone (predefined zone where task is thought to be conducted )
 
         Then the user can see warning message in popup.
 
@@ -94,7 +97,8 @@ User Stories
 
         When the user clicks end fever button.
 
-        Then the user can view time duration of total session and fever time, with average fever rate.
+        Then the user can view time duration of total session and fever time, 
+             with average fever rate.
 
         And the user can also view Restart fever button
 
@@ -109,7 +113,8 @@ User Stories
     - Precondition : User is logged in
     - Trigger: Mydata button on the head bar is clicked
     - Scenario:
-        1. Display Cumulative Bar Graph (x = time unit(day, week ,month), y = fever time) that is composed with fever time of each category per time unit.
+        1. Display Cumulative Bar Graph (x = time unit(day, week ,month), y = fever time) 
+               that is composed with fever time of each category per time unit.
         2. Time unit selecting button (Daily, Weekly, Monthly) exist on top of graph.
         3. Small Print and save button at the side of graph
     - Exception: No past record exist for the user.
@@ -119,7 +124,9 @@ User Stories
 
         When the user click Daily/Weekly/Monthly option 
 
-        Then the Cumulative Bar Graph change the time unit to Day/Week/Month respectively. And the user can view total fever time per Day/Week/Month.
+        Then the Cumulative Bar Graph change the time unit to Day/Week/Month respectively. 
+        
+        And the user can view total fever time per Day/Week/Month.
 
     - Iteration : Sprint 4
 
