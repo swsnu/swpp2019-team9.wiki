@@ -154,7 +154,7 @@ Design Details
         - go to MyAccount page
     - clickLogout()
         - user logs out and goes to landing page
-        - (logout api???)
+
 2. **Landing page**
     - clickNextImage()
         - see the next preview image
@@ -164,7 +164,7 @@ Design Details
     - clickLogin()
         - check user's ID and password and get logged in if they are valid
         - if ID and password is invalid, give an error message
-        - (login api???)
+
     - clickSignUpPage()
         - go to SignUp page
 4. **SignUp page**
