@@ -20,10 +20,10 @@ System Architecture
 - The figures below describe the UI and function of each button on each view page.
 1. **Landing page**
 
-![-978cb144-3b24-4577-b586-19803ae3cffb](https://user-images.githubusercontent.com/47180088/66732943-c9d30400-ee98-11e9-9928-7f1ca9d6d2ac.png)
+    ![-978cb144-3b24-4577-b586-19803ae3cffb](https://user-images.githubusercontent.com/47180088/66732943-c9d30400-ee98-11e9-9928-7f1ca9d6d2ac.png)
 
     - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
-    - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**.
+    - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**
 2. **LogIn page**
 
     ![-9733375e-d67b-4c36-984a-7794f882fbe2](https://user-images.githubusercontent.com/47180088/66732944-c9d30400-ee98-11e9-8974-51e8bdd28a9d.png)
@@ -52,10 +52,11 @@ System Architecture
     - If the user types goal time and selects category and clicks 'Go fever' button, navigate to the **FeverMode page**.
 6. **FeverMode page**
 
-![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66733259-ea4f8e00-ee99-11e9-884e-655eac168ac2.png)
+    ![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66733259-ea4f8e00-ee99-11e9-884e-655eac168ac2.png)
 
     - Give the Guide to adjust my position for 5 seconds before starting fever.
     - After 5 seconds, the page automatically switches to fevermode.
+
 
     ![Untitled-b9380d75-53fa-49ad-94ec-51777d6b6174](https://user-images.githubusercontent.com/47180088/66732939-c93a6d80-ee98-11e9-9794-7dc49fe1e6e5.png)
 
