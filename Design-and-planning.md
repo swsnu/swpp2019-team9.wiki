@@ -210,7 +210,7 @@ Design Details
         - Get information of previous fever.
 9. **MyData page**
     - getMyData()
-        - Call api/fever_history on GET.
+        - Call (/api) / fever_history on GET.
         - Get all history of the user.
     - createBarGraph()
         - Draw a bar graph with selected data.
@@ -258,69 +258,69 @@ Design Details
 
 11. **GroupDetail page**
 
-- checkIsGroup()
-    - checks if the user is in the group by using api/group_check GET. If not, redirect to friends page.
-- getMemberList()
-    - get all members and their records for the leaderboard in the group using api/group_member  GET method
-- getCommentList()
-    - get all comments in the group using api/group_comment GET method
-- clickInviteFriend()
-    - If clicked, a page with checkboxes of all of your friends pop up for the user to select friends they want to invite
-- closePopUp()
-    - If 'Cancel' is clicked, no change is made and popup is closed
-- sendInviteFriend()
-    - if 'Invite Friends' is clicked with some checkboxes selected, selected friends are invited to the group with a success message
-    - To get the user's friends list, api/friend_real GET method is called.
-    - To add group members in the database, api/group_member POST method is called
-- clickExitGroup()
-    - Gives a confirm message whether the user is sure to exit the group.
-- clickExitConfirm()
-    - If user clicks confirm in popup, user exits from group.
-    - api/group_member DELETE method is called to erase user from the database. If there was only one user in the group, the group is erased from the database
-- clickCreateComment()
-    - Comment showing the author, created date, and content is created in the group
-    - api/group_comment POST method is called to create the comment in database.
-- clickDeleteComment(comment)
-    - Comment made by the user is deleted from the page
-    - api/group_comment DELETE method is called to erase comment in database
-- clickEditComment(comment)
-    - Comment made by the user is edited with an edit mark shown beside the comment
-    - api/group_comment PUT method is called to modify the comment in database
+	- checkIsGroup()
+	    - checks if the user is in the group by using api/group_check GET. If not, redirect to friends page.
+	- getMemberList()
+	    - get all members and their records for the leaderboard in the group using api/group_member  GET method
+	- getCommentList()
+	    - get all comments in the group using api/group_comment GET method
+	- clickInviteFriend()
+	    - If clicked, a page with checkboxes of all of your friends pop up for the user to select friends they want to invite
+	- closePopUp()
+	    - If 'Cancel' is clicked, no change is made and popup is closed
+	- sendInviteFriend()
+	    - if 'Invite Friends' is clicked with some checkboxes selected, selected friends are invited to the group with a success message
+	    - To get the user's friends list, api/friend_real GET method is called.
+	    - To add group members in the database, api/group_member POST method is called
+	- clickExitGroup()
+	    - Gives a confirm message whether the user is sure to exit the group.
+	- clickExitConfirm()
+	    - If user clicks confirm in popup, user exits from group.
+	    - api/group_member DELETE method is called to erase user from the database. If there was only one user in the group, the group is erased from the database
+	- clickCreateComment()
+	    - Comment showing the author, created date, and content is created in the group
+	    - api/group_comment POST method is called to create the comment in database.
+	- clickDeleteComment(comment)
+	    - Comment made by the user is deleted from the page
+	    - api/group_comment DELETE method is called to erase comment in database
+	- clickEditComment(comment)
+	    - Comment made by the user is edited with an edit mark shown beside the comment
+	    - api/group_comment PUT method is called to modify the comment in database
 
 12. **FriendData page**
 
-- checkIsFriend()
-    - check if user is a friend
-    - Uses /api/check_friend GET
-    - if not a friend and logged in redirect to group list page
-- getFriendData()
-    - Call /api/fever_history GET.
-    - Get all history of the friend.
-- createBarGraph()
-    - Draw a bar graph with selected data.
-- clickTimeUnit()
-    - Change time unit(day, week, month) of the bar graph.
-    - Process the history data according to each time unit for graph.
-- moveLeftInterval()
-    - Move the graph to left time interval.
-- moveRightInterval()
-    - Move the graph to right time interval.
+	- checkIsFriend()
+	    - check if user is a friend
+	    - Uses /api/check_friend GET
+	    - if not a friend and logged in redirect to group list page
+	- getFriendData()
+	    - Call /api/fever_history GET.
+	    - Get all history of the friend.
+	- createBarGraph()
+	    - Draw a bar graph with selected data.
+	- clickTimeUnit()
+	    - Change time unit(day, week, month) of the bar graph.
+	    - Process the history data according to each time unit for graph.
+	- moveLeftInterval()
+	    - Move the graph to left time interval.
+	- moveRightInterval()
+	    - Move the graph to right time interval.
 
 13. **Group List**
 
-- getGroupList()
-    - get group list to render
-        - uses /api/group GET : return group list of user
-- clickAddGroup()
-    - Displays add group popup when "Add group" button is clicked
-    - Popup takes desired group name as input
-- sendMakeGroup()
-    - Make new group when make group in add group popup is clicked
-        - Uses api/group POST : add new Group
-- closePopUp()
-    - If 'Cancel' is clicked, no change is made and popup is closed
-- viewGroupDetail()
-    - Redirect to group detail page when group name is clicked
+	- getGroupList()
+	    - get group list to render
+	        - uses /api/group GET : return group list of user
+	- clickAddGroup()
+	    - Displays add group popup when "Add group" button is clicked
+	    - Popup takes desired group name as input
+	- sendMakeGroup()
+	    - Make new group when make group in add group popup is clicked
+	        - Uses api/group POST : add new Group
+	- closePopUp()
+	    - If 'Cancel' is clicked, no change is made and popup is closed
+	- viewGroupDetail()
+	    - Redirect to group detail page when group name is clicked
 
 Frontend Relations
 ------
@@ -347,18 +347,18 @@ The table below is showing each features, and the major assignee for each featur
 
 Testing Plan
 -------
-#### Unit Testing
+## Unit Testing
 
 Both fronend and backend are split into sublayers to be tested. We will test React using Jest & Enzyme. and will test Django using python unittest module (or pytest).
 
 We set a goal of 80% code coverage.
 
-#### Functional Testing
+## Functional Testing
 
 All APIs will be tested. We will test our simple use cases(login, fever, and ticket managements etc.). We will use mocking and stubbing. We will use Kakao Vision API and Microsoft Azure object detection API to analyze concentration rate of users. We will test they really works well on Django and serve well to React. We will also test that all our features work in deployment environment as well as development environment. Both frontend and backend will be tested using Jest and Enzyme, python unittest module(or pytest).
 
 We set a goal of 80% code coverage.
 
-#### Acceptance & Integration Testing
+## Acceptance & Integration Testing
 
 We will use Travis CI for automatic continuous integration test.
