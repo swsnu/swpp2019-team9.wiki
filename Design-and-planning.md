@@ -315,3 +315,41 @@ Design Details
 - viewGroupDetail()
     - Redirect to group detail page when group name is clicked
 
+Frontend Relations
+------
+
+Backend detail
+---------
+The following is the ERD of the designed DB. 
+
+One user can have multiple fever_history. A fever_history is created by analyzing the records of multiple fever_progresses.
+A user can also make several friends. A user can also belong to multiple groups. In addition, several group members can belong to a group. Several comments can be made in a group.
+
+Implementation Plan
+-----------
+To be able to show our work as an output, we are going to start from basic components such as Login page, MyAccount page, Signup page, and basic fever time UI. Then we will move on to supplementary features such as friends, and groups. We will get started from sprint 2 and try to make a visible output in sprint 3. 
+
+The most important and most difficult feature, which is recording the user's fever time and making user history would be worked as well in parallel starting from the 2nd sprint.
+
+As we make progress in our project, we will think of other extreme exceptional cases and more specific user stories.
+
+The table below is showing each features, and the major assignee for each feature. Each assignee will be in charge of making the frontend, backend, and test code for each feature.
+
+
+Testing Plan
+-------
+## Unit Testing
+
+Both fronend and backend are split into sublayers to be tested. We will test React using Jest & Enzyme. and will test Django using python unittest module (or pytest).
+
+We set a goal of 80% code coverage.
+
+## Functional Testing
+
+All APIs will be tested. We will test our simple use cases(login, fever, and ticket managements etc.). We will use mocking and stubbing. We will use Kakao Vision API and Microsoft Azure object detection API to analyze concentration rate of users. We will test they really works well on Django and serve well to React. We will also test that all our features work in deployment environment as well as development environment. Both frontend and backend will be tested using Jest and Enzyme, python unittest module(or pytest).
+
+We set a goal of 80% code coverage.
+
+## Acceptance & Integration Testing
+
+We will use Travis CI for automatic continuous integration test.
