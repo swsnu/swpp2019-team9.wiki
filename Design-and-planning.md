@@ -4,12 +4,14 @@ Rev. 1.0.0 2019-10-14 - initial version
 
 System Architecture
 --------
+![Untitled-7a0c4241-10ec-4b64-95f0-84dc20f3b852](https://user-images.githubusercontent.com/47180088/66732936-c8a1d700-ee98-11e9-9485-1388b95be680.png)
 - When the client connects to our url, they see the view implemented by react.
 - In each page, the component request the necessary data through api using http request. At this time, axios library is used.
 - When api is requested, logic codes written in model units are executed in django. The necessary storage data is called by accessing the database using mysql.
 
 1.Model
 ---------
+![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
 - The figure above shows the model ERD(Entity Relationship Diagram) used as a unit in django.
 - Each relation is expressed in table units, and further modifications may occur in future development.
 
@@ -18,33 +20,32 @@ System Architecture
 - The figures below describe the UI and function of each button on each view page.
 1. **Landing page**
 
-    ![-0b7fd71b-62f8-429d-88ef-b6191558c537](https://user-images.githubusercontent.com/47180088/66732866-8a0c1c80-ee98-11e9-8cf0-6b17817e609a.png)
+![-978cb144-3b24-4577-b586-19803ae3cffb](https://user-images.githubusercontent.com/47180088/66732943-c9d30400-ee98-11e9-9928-7f1ca9d6d2ac.png)
 
     - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
     - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**.
 2. **LogIn page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#6419890067be4837882900b3d15e94b6)
+    ![-9733375e-d67b-4c36-984a-7794f882fbe2](https://user-images.githubusercontent.com/47180088/66732944-c9d30400-ee98-11e9-8974-51e8bdd28a9d.png)
 
     - Can log in to the site and get authority for using our service
     - Can go to **SignUp page** if the user doesn't have an ID
 3. **SignUp page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#341757e4809140ab954d1ee876efa428)
-
+    ![-9e3353fb-2b74-4901-8a53-e900d6ba8a62](https://user-images.githubusercontent.com/47180088/66732942-c9d30400-ee98-11e9-9b28-535fb1440e6d.png)
     - User can sign up if they don't have an ID.
     - Users need to make an unique ID and Nickname that doesn't match with others.
     - Users can make nicknames to have give short expression of themselves to  their friends.
     - Users need to check some agreements in order to sign up.
 4. **MyAccount page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#ef3ace3527f54c3cb640200a3c5e3cbf)
+    ![-0b7fd71b-62f8-429d-88ef-b6191558c537](https://user-images.githubusercontent.com/47180088/66732866-8a0c1c80-ee98-11e9-8cf0-6b17817e609a.png)
 
     - In myaccount page, users can change their nickname or password.
     - Users can't change their ID
 5. **FeverStart page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#2d1ad0b06f5342f4987f156acd251d3f)
+    ![Untitled-d7900d0d-4a3c-49d5-beb6-40b7d04fc5c6](https://user-images.githubusercontent.com/47180088/66732940-c93a6d80-ee98-11e9-9783-ca1c6974a404.png)
 
     - This page is for starting fever time record.
     - Display two input boxes of 'Goal Time' and 'Category', and 'Go Fever' button.
@@ -56,7 +57,7 @@ System Architecture
     - Give the Guide to adjust my position for 5 seconds before starting fever.
     - After 5 seconds, the page automatically switches to fevermode.
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#0d39155269364871a9c07ad1a1ba529b)
+    ![Untitled-b9380d75-53fa-49ad-94ec-51777d6b6174](https://user-images.githubusercontent.com/47180088/66732939-c93a6d80-ee98-11e9-9794-7dc49fe1e6e5.png)
 
     - This page records the fever status and proceeds with the guidance.
     - There is a button to turn on/off my live camera screen.
@@ -67,14 +68,14 @@ System Architecture
     - If the 'End Fever' button is pressed, exit fever and go to the **FeverEnd page**.
 7. **FeverEnd page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#2a369993b9dd474baa72279646cd881f)
+    ![Untitled-73a73f68-75bf-4a04-99a9-094d3a11bcda](https://user-images.githubusercontent.com/47180088/66732938-c8a1d700-ee98-11e9-8bfc-929806831eeb.png)
 
     - This page shows fever time information when user clicks 'End Fever' button in the **FeverMode page**.
     - Display 'Total time', 'Fever time', and 'Avg Fever rate' from when user clicks 'Go Fever' button to 'End Fever' button.
     - If the user clicks 'Restart Fever' button, navigate to the **FeverStart page**.
 8. **MyData page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#0a2eb229dffc4412aab44266f08c018d)
+    ![Untitled-8cd4f0b2-16a6-4569-9e87-81928555b700](https://user-images.githubusercontent.com/47180088/66732937-c8a1d700-ee98-11e9-8288-3a4de771f7f0.png)
 
     - This page shows past fever time records.
     - Display cumulative bar graph (x = time unit(day, week ,month), y = fever time) that is composed with fever time of each category per time unit.
@@ -86,9 +87,9 @@ System Architecture
 
 9. **Friend page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#c567e847afcb41129de5ac41acf2092e)
+    ![Friend_page-cbfaa993-33ef-48ac-bd6c-5fdfb103e396](https://user-images.githubusercontent.com/47180088/66732927-c6d81380-ee98-11e9-96fa-f63efe5d432d.png)
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#b2c6b5c8f40b4e24bbcf1309b428c60d)
+    ![Friending_list-45dd501b-7984-4ed1-991e-fcfe2e6ab931](https://user-images.githubusercontent.com/47180088/66732929-c6d81380-ee98-11e9-98fb-c566e056a761.png)
 
     - This page shows list of groups the user is in, user's friend and friend invitation.
     - Group list is shown in the center while information related to friend management is at the right side.
@@ -100,7 +101,7 @@ System Architecture
     - Invitation on Friending list have to options either to accept or decline by pressing check or x mark respectively.
 10. **GroupDetail page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#d49df7e53d4b45d29dae1c696ef6a7d3)
+    ![Group_detail-06a1ceb8-ed96-4967-a0ef-bb4cc301c67c](https://user-images.githubusercontent.com/47180088/66732932-c770aa00-ee98-11e9-9b96-95e07ae512c6.png)
 
     - Group page displays Fever time Leaderboard and Group comments.
     - Group name can be duplicate.
@@ -109,7 +110,7 @@ System Architecture
     - Comment display section have multiple pages and by clicking page number below comment section the user can navigate through comment list.
     - By typing new comment in new comment section and by pressing send comment is added to comment list.
 11. **FriendData page**
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#a4987adf6cbd4c78998f380cdfe903a2)
+    ![Friend_data-b065157a-1031-4a4a-81b2-d37ede6717b5](https://user-images.githubusercontent.com/47180088/66732945-ca6b9a80-ee98-11e9-9cfd-36f3710a1015.png)
 
     - This page displays friends's past fever data.
     - This page is exactly same as **MyData page**.
@@ -119,7 +120,7 @@ System Architecture
 Design Details
 -------------
 ### Frontend Design
-
+![1-d93238eb-15e2-4f49-8d22-bce7d5fb8194](https://user-images.githubusercontent.com/47180088/66732941-c93a6d80-ee98-11e9-811d-4ac53b9a450d.jpg)
 ### Frontend Detail
 1. **Common Headers**
 
@@ -178,6 +179,7 @@ Design Details
         - Get hid as response and Navigate '/fevermode' + hid page.
 
 7. **FeverMode page**
+![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66732935-c8094080-ee98-11e9-94b6-f19d95b75f70.png)
     - goFevermode()
         - Go to the fevermode page which starts recording after 5 seconds.
     - checkPrevFeverNotEnd()
@@ -317,9 +319,10 @@ Design Details
 
 Frontend Relations
 ------
-
+![Frontend_Relations-dc372d73-61df-43ca-ad9c-7cc80c20aa6c](https://user-images.githubusercontent.com/47180088/66732930-c770aa00-ee98-11e9-87f9-687eb265c386.jpg)
 Backend detail
 ---------
+![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
 The following is the ERD of the designed DB. 
 
 One user can have multiple fever_history. A fever_history is created by analyzing the records of multiple fever_progresses.
