@@ -343,22 +343,23 @@ As we make progress in our project, we will think of other extreme exceptional c
 
 The table below is showing each features, and the major assignee for each feature. Each assignee will be in charge of making the frontend, backend, and test code for each feature.
 
-## Planning board
+### Planning board
+<body><article id="45609f88-a36d-4a1f-a76a-0f45904c0c60" class="page sans"><div class="page-body"><table class="collection-content"><thead><tr><th></th><th>feature</th><th>Difficulties( easy 1 ~ hard 5)</th><th>Time(Days)</th><th>Sprints</th><th>Assignee</th><th>Challenge</th></tr></thead><tbody><tr id="72dc28e6-a763-428f-9ff9-7218f0f4912c"><td class="cell-title"><a>Landing</a></td><td class="cell-;J@v">display carousell showing our page</td><td class="cell-`&#x27;1S">1</td><td class="cell-_@!_">0.5</td><td class="cell-^O{[">5</td><td class="cell-^~b&lt;">Yoo Youngjae</td><td class="cell-op}&amp;"></td></tr><tr id="e7aa2b71-793f-403e-826e-6314e15f1149"><td class="cell-title"><a >Login</a></td><td class="cell-;J@v">log in to user account</td><td class="cell-`&#x27;1S">2.5</td><td class="cell-_@!_">2</td><td class="cell-^O{[">3</td><td class="cell-^~b&lt;">Chun Inwhan</td><td class="cell-op}&amp;"></td></tr><tr id="0124b8c7-b78d-45b8-9b9c-0244730a1936"><td class="cell-title"><a >Signup</a></td><td class="cell-;J@v">sign up to make an account</td><td class="cell-`&#x27;1S">2</td><td class="cell-_@!_">1</td><td class="cell-^O{[">3</td><td class="cell-^~b&lt;">SeungYul Lee</td><td class="cell-op}&amp;"></td></tr><tr id="c5f8b3f7-37e2-4b2b-8beb-0877b42f356b"><td class="cell-title"><a >MyAccount</a></td><td class="cell-;J@v">enable users to modify their account data</td><td class="cell-`&#x27;1S">2</td><td class="cell-_@!_">1</td><td class="cell-^O{[">3</td><td class="cell-^~b&lt;">SeungYul Lee</td><td class="cell-op}&amp;"></td></tr><tr id="a0b0d143-fd22-4275-a226-6c13f937d5ef"><td class="cell-title"><a >Fever start</a></td><td class="cell-;J@v">preparing page before fever mode</td><td class="cell-`&#x27;1S">2</td><td class="cell-_@!_">1</td><td class="cell-^O{[">3</td><td class="cell-^~b&lt;">Seung Geon Lee</td><td class="cell-op}&amp;"></td></tr><tr id="beba3278-bbf6-431a-af6a-7ce73544ae00"><td class="cell-title"><a >Fever mode</a></td><td class="cell-;J@v">camera screenshot, Photo analysis, fever recording, Using webcam</td><td class="cell-`&#x27;1S">5</td><td class="cell-_@!_">14</td><td class="cell-^O{[">2, 3, 4, 5</td><td class="cell-^~b&lt;">Yoo Youngjae</td><td class="cell-op}&amp;">Photo analysis, ssl</td></tr><tr id="e1a8d8c8-69bd-49aa-9d93-050cc70da09d"><td class="cell-title"><a >Fever end</a></td><td class="cell-;J@v">show previous fevertime record</td><td class="cell-`&#x27;1S">2</td><td class="cell-_@!_">1</td><td class="cell-^O{[">3</td><td class="cell-^~b&lt;">Seung Geon Lee</td><td class="cell-op}&amp;"></td></tr><tr id="3eb5e839-e254-40af-9d87-9c22abc7766f"><td class="cell-title"><a >My data</a></td><td class="cell-;J@v">show my history data as bar graph.</td><td class="cell-`&#x27;1S">4</td><td class="cell-_@!_">5</td><td class="cell-^O{[">4</td><td class="cell-^~b&lt;">Seung Geon Lee</td><td class="cell-op}&amp;"></td></tr><tr id="c8eb5fa1-9c8b-4c1f-80d9-e4e7b58eaf4b"><td class="cell-title"><a >Friends</a></td><td class="cell-;J@v">throw friend requests, show friends, show groups, show friend requests</td><td class="cell-`&#x27;1S">4</td><td class="cell-_@!_">3</td><td class="cell-^O{[">3,4</td><td class="cell-^~b&lt;">Seung Yul Lee</td><td class="cell-op}&amp;"></td></tr><tr id="d8783eee-95be-45a0-ade1-b34a203c570b"><td class="cell-title"><a >Group</a></td><td class="cell-;J@v">show group leaderboard, group comment, group invite friends</td><td class="cell-`&#x27;1S">4</td><td class="cell-_@!_">3</td><td class="cell-^O{[">4</td><td class="cell-^~b&lt;">Chun Inwhan</td><td class="cell-op}&amp;"></td></tr></tbody></table></div></article></body>
 
 Testing Plan
 -------
-## Unit Testing
+### Unit Testing
 
 Both fronend and backend are split into sublayers to be tested. We will test React using Jest & Enzyme. and will test Django using python unittest module (or pytest).
 
 We set a goal of 80% code coverage.
 
-## Functional Testing
+### Functional Testing
 
 All APIs will be tested. We will test our simple use cases(login, fever, and ticket managements etc.). We will use mocking and stubbing. We will use Kakao Vision API and Microsoft Azure object detection API to analyze concentration rate of users. We will test they really works well on Django and serve well to React. We will also test that all our features work in deployment environment as well as development environment. Both frontend and backend will be tested using Jest and Enzyme, python unittest module(or pytest).
 
 We set a goal of 80% code coverage.
 
-## Acceptance & Integration Testing
+### Acceptance & Integration Testing
 
 We will use Travis CI for automatic continuous integration test.
