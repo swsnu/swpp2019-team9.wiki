@@ -183,7 +183,6 @@ Design Details
         - Get hid as response and Navigate '/fevermode' + hid page.
 
 7. **FeverMode page**
-![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66732935-c8094080-ee98-11e9-94b6-f19d95b75f70.png)
     - goFevermode()
         - Go to the fevermode page which starts recording after 5 seconds.
     - checkPrevFeverNotEnd()
@@ -209,7 +208,7 @@ Design Details
         - Get information of previous fever.
 9. **MyData page**
     - getMyData()
-        - Call [/api](//api) / fever_history on GET.
+        - Call (/api) / fever_history on GET.
         - Get all history of the user.
     - createBarGraph()
         - Draw a bar graph with selected data.
