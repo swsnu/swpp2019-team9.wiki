@@ -322,11 +322,12 @@ Design Details
 	- viewGroupDetail()
 	    - Redirect to group detail page when group name is clicked
 
-Frontend Relations
-------
+### Frontend Relations
+
 ![Frontend_Relations-dc372d73-61df-43ca-ad9c-7cc80c20aa6c](https://user-images.githubusercontent.com/47180088/66732930-c770aa00-ee98-11e9-87f9-687eb265c386.jpg)
-Backend detail
----------
+
+### Backend detail
+
 ![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
 The following is the ERD of the designed DB. 
 
