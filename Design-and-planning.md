@@ -18,7 +18,7 @@ System Architecture
 - The figures below describe the UI and function of each button on each view page.
 1. **Landing page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#7a0a617f485d47509d5c92c4273da7fd)
+    [-0b7fd71b-62f8-429d-88ef-b6191558c537](https://user-images.githubusercontent.com/47180088/66732866-8a0c1c80-ee98-11e9-8cf0-6b17817e609a.png)
 
     - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
     - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**.
