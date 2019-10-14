@@ -116,7 +116,8 @@ System Architecture
     - This page displays friends's past fever data.
     - This page is exactly same as **MyData page**.
 
-3. Controller
+
+3.Controller
 -------------
 
 <body><article id="3aeb5377-9669-48cb-ba79-4dfd5141786a" class="page sans"><header><h1 class="page-title">API</h1></header><div class="page-body"><table class="collection-content"><thead><tr><th>API</th><th>GET(가져오기)</th><th>POST(추가)</th><th>PUT(수정)</th><th>DELETE(삭제)</th></tr></thead><tbody><tr id="1fbedced-687b-4d34-a5f7-b76aaf81fff7"><td class="cell-title"><a>api/user</a></td><td class="cell-;J@v">Send (ID, PW)</td><td class="cell-`&#x27;1S">Send Account Data</td><td class="cell-_@!_">Account Edit (NickName, PW)</td><td class="cell-^O{[">Delete account</td></tr><tr id="79ccc2be-00a8-49d1-b0ca-a4dd1841221a"><td class="cell-title"><a>api/friend_request</a></td><td class="cell-;J@v">Send (myID) → get request to ID</td><td class="cell-`&#x27;1S">Send (MyID, Friend_ID)</td><td class="cell-_@!_">X</td><td class="cell-^O{[">Decline Request (Request ID)</td></tr><tr id="00277ecd-5aa8-4d2e-97b5-53705f0c71c7"><td class="cell-title"><a>api/friend_real</a></td><td class="cell-;J@v">Send (myID) → get real friend_list</td><td class="cell-`&#x27;1S">Accept Request (MyID, FriendID)</td><td class="cell-_@!_">X</td><td class="cell-^O{[">Delete Friend (myID,, FID)</td></tr><tr id="17477d97-e266-45b7-9cbb-d50b1ff7aeda"><td class="cell-title"><a>api/group</a></td><td class="cell-;J@v">Send (myID) → get all group name /friend</td><td class="cell-`&#x27;1S">Make new Group</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr><tr id="93978bb1-81ac-493e-8cb7-ca568688589a"><td class="cell-title"><a>api/group_member</a></td><td class="cell-;J@v">Send (GID) → get all group member &amp; make leaderboard</td><td class="cell-`&#x27;1S">Invite member</td><td class="cell-_@!_">X</td><td class="cell-^O{[">Get out of Group (if member becomes 0 group is deleted)</td></tr><tr id="9374c314-672d-41be-ba24-99e87b41de5e"><td class="cell-title"><a>api/group_comment</a></td><td class="cell-;J@v">Get all comment from GID</td><td class="cell-`&#x27;1S">Add Comment</td><td class="cell-_@!_">Edit Comment</td><td class="cell-^O{[">Delete comment</td></tr><tr id="d1b891b9-f4a6-4baf-bd55-fd61ac1ca4f3"><td class="cell-title"><a>api/fever_history</a></td><td class="cell-;J@v">Send (UID, D/W/M) Get all history for USER</td><td class="cell-`&#x27;1S">(start fever)Make new history ⇒ response = HID</td><td class="cell-_@!_">End Fever → Average rate</td><td class="cell-^O{[">X</td></tr><tr id="f66832f3-c717-402c-add9-759e60b06607"><td class="cell-title"><a>api/fever_progress</a></td><td class="cell-;J@v">Get fever rate of last 10 min</td><td class="cell-`&#x27;1S">Send Image, End Time ⇒ Fever Y/N</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr><tr id="978d8029-f4d3-4b6f-962c-9a410b227689"><td class="cell-title"><a>api/fever_exception</a></td><td class="cell-;J@v">Get HID with End time ==null → time spent</td><td class="cell-`&#x27;1S">X</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr><tr id="2925afa8-691e-478f-986e-31dbbbab586c"><td class="cell-title"><a>api/friend_history</a></td><td class="cell-;J@v">Send (myUID,friendUID, D/W/M) Get all history for friend</td><td class="cell-`&#x27;1S">X</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr><tr id="338e3908-0e8a-47d8-ba75-88e93bc35440"><td class="cell-title"><a>api/check_friend</a></td><td class="cell-;J@v">Send(myUID, friendUID) return true if friend</td><td class="cell-`&#x27;1S">X</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr><tr id="40bf6c3b-1512-4d64-ba7f-d68d7996ca25"><td class="cell-title"><a>api/check_group</a></td><td class="cell-;J@v">Send(myUID, GroupID) return true if in the group</td><td class="cell-`&#x27;1S">X</td><td class="cell-_@!_">X</td><td class="cell-^O{[">X</td></tr></tbody></table></div></article></body>
@@ -183,6 +184,7 @@ Design Details
         - Get hid as response and Navigate '/fevermode' + hid page.
 
 7. **FeverMode page**
+![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66732935-c8094080-ee98-11e9-94b6-f19d95b75f70.png)
     - goFevermode()
         - Go to the fevermode page which starts recording after 5 seconds.
     - checkPrevFeverNotEnd()
@@ -208,7 +210,7 @@ Design Details
         - Get information of previous fever.
 9. **MyData page**
     - getMyData()
-        - Call (/api) / fever_history on GET.
+        - Call [/api](//api) / fever_history on GET.
         - Get all history of the user.
     - createBarGraph()
         - Draw a bar graph with selected data.
