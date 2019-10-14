@@ -335,6 +335,7 @@ As we make progress in our project, we will think of other extreme exceptional c
 
 The table below is showing each features, and the major assignee for each feature. Each assignee will be in charge of making the frontend, backend, and test code for each feature.
 
+## Planning board
 
 Testing Plan
 -------
