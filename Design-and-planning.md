@@ -1,0 +1,317 @@
+Change history
+-------
+Rev. 1.0.0 2019-10-14 - initial version
+
+System Architecture
+--------
+- When the client connects to our url, they see the view implemented by react.
+- In each page, the component request the necessary data through api using http request. At this time, axios library is used.
+- When api is requested, logic codes written in model units are executed in django. The necessary storage data is called by accessing the database using mysql.
+
+1.Model
+---------
+- The figure above shows the model ERD(Entity Relationship Diagram) used as a unit in django.
+- Each relation is expressed in table units, and further modifications may occur in future development.
+
+2.View
+------
+- The figures below describe the UI and function of each button on each view page.
+1. **Landing page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#7a0a617f485d47509d5c92c4273da7fd)
+
+    - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
+    - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**.
+2. **LogIn page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#6419890067be4837882900b3d15e94b6)
+
+    - Can log in to the site and get authority for using our service
+    - Can go to **SignUp page** if the user doesn't have an ID
+3. **SignUp page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#341757e4809140ab954d1ee876efa428)
+
+    - User can sign up if they don't have an ID.
+    - Users need to make an unique ID and Nickname that doesn't match with others.
+    - Users can make nicknames to have give short expression of themselves to  their friends.
+    - Users need to check some agreements in order to sign up.
+4. **MyAccount page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#ef3ace3527f54c3cb640200a3c5e3cbf)
+
+    - In myaccount page, users can change their nickname or password.
+    - Users can't change their ID
+5. **FeverStart page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#2d1ad0b06f5342f4987f156acd251d3f)
+
+    - This page is for starting fever time record.
+    - Display two input boxes of 'Goal Time' and 'Category', and 'Go Fever' button.
+    - If the user types goal time and selects category and clicks 'Go fever' button, navigate to the **FeverMode page**.
+6. **FeverMode page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#e71a9ca600e64642a424751a2473bc54)
+
+    - Give the Guide to adjust my position for 5 seconds before starting fever.
+    - After 5 seconds, the page automatically switches to fevermode.
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#0d39155269364871a9c07ad1a1ba529b)
+
+    - This page records the fever status and proceeds with the guidance.
+    - There is a button to turn on/off my live camera screen.
+    - There is a button to turn notifications on /off when service detect that I am not focused.
+    - Once every 10 minutes, my last 10 minutes of concentration shows as an emoticon.
+    - In the bottom left, updates my captured image to the screen once per minute.
+    - In the upper right corner, the progress of the fevermode is shown.
+    - If the 'End Fever' button is pressed, exit fever and go to the **FeverEnd page**.
+7. **FeverEnd page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#2a369993b9dd474baa72279646cd881f)
+
+    - This page shows fever time information when user clicks 'End Fever' button in the **FeverMode page**.
+    - Display 'Total time', 'Fever time', and 'Avg Fever rate' from when user clicks 'Go Fever' button to 'End Fever' button.
+    - If the user clicks 'Restart Fever' button, navigate to the **FeverStart page**.
+8. **MyData page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#0a2eb229dffc4412aab44266f08c018d)
+
+    - This page shows past fever time records.
+    - Display cumulative bar graph (x = time unit(day, week ,month), y = fever time) that is composed with fever time of each category per time unit.
+    - Each bar is color coded by category.
+    - Time unit selecting button (Daily, Weekly, Monthly) exist on top of graph.
+    - Small Print and save button at the side of graph.
+    - There are 'Left arrow' and 'right arrow' buttons on the bottom of graph.
+    - If the user clicks those two buttons, he/she can view graph for different time periods.
+
+9. **Friend page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#c567e847afcb41129de5ac41acf2092e)
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#b2c6b5c8f40b4e24bbcf1309b428c60d)
+
+    - This page shows list of groups the user is in, user's friend and friend invitation.
+    - Group list is shown in the center while information related to friend management is at the right side.
+    - Group list displays group's name, member count and member's Nickname who is top of the leaderboard.
+    - Above group list exist two button "Add Group" to make new group and "Add friend" to send invitation to new friend
+    - The User can switch from viewing friends to friend invitation by clicking Friending list.
+    - Friend list shows all friends name and by clicking their name the user will be redirected to **FriendData page**.
+    - In Friend List, beside friend's name there will be delete friend button displayed as x mark. By pressing this button the friend will be removed from the user's friend list and also the user will be removed from the friend's friend list.
+    - Invitation on Friending list have to options either to accept or decline by pressing check or x mark respectively.
+10. **GroupDetail page**
+
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#d49df7e53d4b45d29dae1c696ef6a7d3)
+
+    - Group page displays Fever time Leaderboard and Group comments.
+    - Group name can be duplicate.
+    - Group leaderboard displays rank of each member and shows their weekly fever time.
+    - Comment shows author nickname and content.
+    - Comment display section have multiple pages and by clicking page number below comment section the user can navigate through comment list.
+    - By typing new comment in new comment section and by pressing send comment is added to comment list.
+11. **FriendData page**
+    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#a4987adf6cbd4c78998f380cdfe903a2)
+
+    - This page displays friends's past fever data.
+    - This page is exactly same as **MyData page**.
+
+3. Controller
+-------------
+Design Details
+-------------
+### Frontend Design
+
+### Frontend Detail
+1. **Common Headers**
+
+    **When user is not logged in**
+
+    ---
+
+    - clickGoFever()
+        - go to go fever page to get a view of our service
+    - clickLogin()
+        - go to login page
+    - clickSignUp()
+        - go to sign up page
+
+    **When user is logged in**
+
+    ---
+
+    - clickGoFeverPage()
+        - go to GoFever page
+    - clickMyDataPage()
+        - go to MyData page
+    - clickFriendsPage()
+        - go to Friends page
+    - clickMyAccountPage()
+        - go to MyAccount page
+    - clickLogout()
+        - user logs out and goes to landing page
+        - (logout api???)
+2. **Landing page**
+    - clickNextImage()
+        - see the next preview image
+    - clickPreviousImage()
+        - see the previous preview image
+3. **LogIn page**
+    - clickLogin()
+        - check user's ID and password and get logged in if they are valid
+        - if ID and password is invalid, give an error message
+        - (login api???)
+    - clickSignUpPage()
+        - go to SignUp page
+4. **SignUp page**
+    - clickSignUp()
+        - check if same ID or Nickname is in user database, and if password is valid by using api/user GET method
+        - If any of these inputs fail to be valid, or if any of agreements are not checked, give an error message showing what was wrong
+        - If all inputs are valid, add new user to database using api/user POST method. Also, give a message that signup was successfully done.
+5. **MyAccount page**
+    - clickConfirmChange()
+        - check if same Nickname is in user database, and if password is valid by using api/user GET method
+        - If any of these inputs fail to be valid,  give an error message showing what was wrong
+        - If all inputs are valid, change user's information in the database using api/user PUT method. Also, give a message that user information was successfully modified.
+6. **FeverStart page**
+    - startFever()
+        - Try start fever with given goal time and category.
+        - Call api / fever_history on POST
+        - Get hid as response and Navigate '/fevermode' + hid page.
+
+7. **FeverMode page**
+    - goFevermode()
+        - Go to the fevermode page which starts recording after 5 seconds.
+    - checkPrevFeverNotEnd()
+        - Check if there is a feverhistory that has not been terminated before. Call api / fever_exception on GET using hid.
+        - If there is a not-end fevertime, it will be prompted with a pop-up to continue or end it.
+    - clickShowCamera()
+        - Turn on / off show my current camera screen.
+    - clickAlarmOnOff()
+        - Turns the alarm display mode on and off when I'm not focused.
+    - updateProgressTime()
+        - Increases the progress time by 1 second.
+    - sendProgressImage()
+        - Captures my current screen and updates the image on the page screen. Then send the screenshot to / api / fever_progress on POST.
+    - getFeverRate()
+        - Call / api / fever_progress on GET. Once every 10 minutes, get the last 10 minutes of fever rate(concentrated rate).
+    - clickEndFever()
+        - End the current fever. Call /api/fever_history on PUT. Then go to the **FeverEnd page**.
+8. **FeverEnd page**
+    - clickRestartFever()
+        - Move to the **FeverStart page**.
+    - getFeverHistory()
+        - Call / api / fever_history on GET.
+        - Get information of previous fever.
+9. **MyData page**
+    - getMyData()
+        - Call [/api](//api) / fever_history on GET.
+        - Get all history of the user.
+    - createBarGraph()
+        - Draw a bar graph with selected data.
+        - Each bar is color coded by category.
+    - clickTimeUnit()
+        - Change time unit(day, week, month) of the bar graph.
+        - Process Mydata according to each time unit for graph.
+    - moveLeftInterval()
+        - Move the graph to left time interval.
+    - moveRightInterval()
+        - Move the graph to right time interval.
+10. **Friend Bar**
+    - getFriendList()
+        - get friend list to render
+            - Uses /api/friend_real GET : returns friend list of User
+    - getFriendingList()
+        - get friending list to render
+    - viewFriendData()
+        - When friend name is clicked then redirect to Friend Data URL page.
+    - acceptFriendReq()
+        - accept friend request
+            - Use api/friend_request DELETE : to Delete handled friend request
+            - Use /api/friend_real POST : Add newly accepted friend to friend list
+    - declineFriendReq()
+        - Decline Friend Request
+            - Use api/friend_request DELETE : to Delete handled friend request
+    - clickFriendList()
+        - Change side bar to render Friend List
+    - clickFriendingList()
+        - Change sidebar to render Friending List
+    - clickDeleteFriend()
+        - Display warning popup when delete friend button is clicked
+    - sendDeleteFriend()
+        - Delete friend when delete is clicked in delete friend warning popup
+            - Use /api/friend_real DELETE  : Delete friend from friend list
+    - closePopUp()
+        - Close popup and re-render page
+    - clickAddFriend()
+        - Display add friend popup when clicked
+        - Popup takes friend ID as input
+    - sendFriendReq()
+        - When Send request is clicked send friend request
+            - Uses api/friend_request POST : add friend request
+        - if error code is received display error type in popup
+
+11. **GroupDetail page**
+
+- checkIsGroup()
+    - checks if the user is in the group by using api/group_check GET. If not, redirect to friends page.
+- getMemberList()
+    - get all members and their records for the leaderboard in the group using api/group_member  GET method
+- getCommentList()
+    - get all comments in the group using api/group_comment GET method
+- clickInviteFriend()
+    - If clicked, a page with checkboxes of all of your friends pop up for the user to select friends they want to invite
+- closePopUp()
+    - If 'Cancel' is clicked, no change is made and popup is closed
+- sendInviteFriend()
+    - if 'Invite Friends' is clicked with some checkboxes selected, selected friends are invited to the group with a success message
+    - To get the user's friends list, api/friend_real GET method is called.
+    - To add group members in the database, api/group_member POST method is called
+- clickExitGroup()
+    - Gives a confirm message whether the user is sure to exit the group.
+- clickExitConfirm()
+    - If user clicks confirm in popup, user exits from group.
+    - api/group_member DELETE method is called to erase user from the database. If there was only one user in the group, the group is erased from the database
+- clickCreateComment()
+    - Comment showing the author, created date, and content is created in the group
+    - api/group_comment POST method is called to create the comment in database.
+- clickDeleteComment(comment)
+    - Comment made by the user is deleted from the page
+    - api/group_comment DELETE method is called to erase comment in database
+- clickEditComment(comment)
+    - Comment made by the user is edited with an edit mark shown beside the comment
+    - api/group_comment PUT method is called to modify the comment in database
+
+12. **FriendData page**
+
+- checkIsFriend()
+    - check if user is a friend
+    - Uses /api/check_friend GET
+    - if not a friend and logged in redirect to group list page
+- getFriendData()
+    - Call /api/fever_history GET.
+    - Get all history of the friend.
+- createBarGraph()
+    - Draw a bar graph with selected data.
+- clickTimeUnit()
+    - Change time unit(day, week, month) of the bar graph.
+    - Process the history data according to each time unit for graph.
+- moveLeftInterval()
+    - Move the graph to left time interval.
+- moveRightInterval()
+    - Move the graph to right time interval.
+
+13. **Group List**
+
+- getGroupList()
+    - get group list to render
+        - uses /api/group GET : return group list of user
+- clickAddGroup()
+    - Displays add group popup when "Add group" button is clicked
+    - Popup takes desired group name as input
+- sendMakeGroup()
+    - Make new group when make group in add group popup is clicked
+        - Uses api/group POST : add new Group
+- closePopUp()
+    - If 'Cancel' is clicked, no change is made and popup is closed
+- viewGroupDetail()
+    - Redirect to group detail page when group name is clicked
+
