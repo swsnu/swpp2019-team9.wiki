@@ -52,7 +52,7 @@ System Architecture
     - If the user types goal time and selects category and clicks 'Go fever' button, navigate to the **FeverMode page**.
 6. **FeverMode page**
 
-    [](https://www.notion.so/d11eb845df1342e9bf78714b5135f176#e71a9ca600e64642a424751a2473bc54)
+![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66733259-ea4f8e00-ee99-11e9-884e-655eac168ac2.png)
 
     - Give the Guide to adjust my position for 5 seconds before starting fever.
     - After 5 seconds, the page automatically switches to fevermode.
