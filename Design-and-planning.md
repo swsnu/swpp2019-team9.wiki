@@ -353,13 +353,12 @@ Testing Plan
 
 Both fronend and backend are split into sublayers to be tested. We will test React using Jest & Enzyme. and will test Django using python unittest module (or pytest).
 
-We set a goal of 80% code coverage.
+We set a goal of 90% code coverage.
 
 ### Functional Testing
 
 All APIs will be tested. We will test our simple use cases(login, fever, and ticket managements etc.). We will use mocking and stubbing. We will use Kakao Vision API and Microsoft Azure object detection API to analyze concentration rate of users. We will test they really works well on Django and serve well to React. We will also test that all our features work in deployment environment as well as development environment. Both frontend and backend will be tested using Jest and Enzyme, python unittest module(or pytest).
 
-We set a goal of 80% code coverage.
 
 ### Acceptance & Integration Testing
 
