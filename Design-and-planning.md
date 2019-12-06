@@ -1,6 +1,7 @@
 Change history
 -------
 Rev. 1.0.0 2019-10-14 - initial version
+Rev. 1.1.0 2019-12-06 - final version
 
 System Architecture
 --------
@@ -13,7 +14,7 @@ System Architecture
 ---------
 ![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
 - The figure above shows the model ERD(Entity Relationship Diagram) used as a unit in django.
-- Each relation is expressed in table units, and further modifications may occur in future development.
+- Each relation is expressed in table units. Each table is represented in django models
 
 2.View
 ------
@@ -24,6 +25,7 @@ System Architecture
 
     - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
     - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**
+    - Top 3 users with highest fever time are shown in main page
 2. **LogIn page**
 
     ![-9733375e-d67b-4c36-984a-7794f882fbe2](https://user-images.githubusercontent.com/47180088/66732944-c9d30400-ee98-11e9-8974-51e8bdd28a9d.png)
@@ -35,7 +37,7 @@ System Architecture
     ![-9e3353fb-2b74-4901-8a53-e900d6ba8a62](https://user-images.githubusercontent.com/47180088/66732942-c9d30400-ee98-11e9-9b28-535fb1440e6d.png)
     - User can sign up if they don't have an ID.
     - Users need to make an unique ID and Nickname that doesn't match with others.
-    - Users can make nicknames to have give short expression of themselves to  their friends.
+    - Users can make nicknames to give short expression of themselves to  their friends.
     - Users need to check some agreements in order to sign up.
 4. **MyAccount page**
 
@@ -43,19 +45,20 @@ System Architecture
 
     - In myaccount page, users can change their nickname or password.
     - Users can't change their ID
+    - Users can check whether they will allow others to view their records.
 5. **FeverStart page**
 
     ![Untitled-d7900d0d-4a3c-49d5-beb6-40b7d04fc5c6](https://user-images.githubusercontent.com/47180088/66732940-c93a6d80-ee98-11e9-9783-ca1c6974a404.png)
 
     - This page is for starting fever time record.
-    - Display two input boxes of 'Goal Time' and 'Category', and 'Go Fever' button.
-    - If the user types goal time and selects category and clicks 'Go fever' button, navigate to the **FeverMode page**.
+    - Display three inputs of 'Goal Time', 'Category' and 'Tag'. Then press 'Go Fever' button.
+    - If the user types goal time and selects category (and add tag) then clicks 'Go fever' button, navigate to the **FeverMode page**.
 6. **FeverMode page**
 
     ![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66733259-ea4f8e00-ee99-11e9-884e-655eac168ac2.png)
 
-    - Give the Guide to adjust my position for 5 seconds before starting fever.
-    - After 5 seconds, the page automatically switches to fevermode.
+    - Give the Guide to adjust user's position for 10 seconds before starting fever. Or they can press skip to move on
+    - After 10 seconds, the page automatically switches to fevermode.
 
 
     ![Untitled-b9380d75-53fa-49ad-94ec-51777d6b6174](https://user-images.githubusercontent.com/47180088/66732939-c93a6d80-ee98-11e9-9794-7dc49fe1e6e5.png)
@@ -63,8 +66,7 @@ System Architecture
     - This page records the fever status and proceeds with the guidance.
     - There is a button to turn on/off my live camera screen.
     - There is a button to turn notifications on /off when service detect that I am not focused.
-    - Once every 10 minutes, my last 10 minutes of concentration shows as an emoticon.
-    - In the bottom left, updates my captured image to the screen once per minute.
+    - In the bottom, updates my captured image to the screen once per minute.
     - In the upper right corner, the progress of the fevermode is shown.
     - If the 'End Fever' button is pressed, exit fever and go to the **FeverEnd page**.
 7. **FeverEnd page**
@@ -79,11 +81,13 @@ System Architecture
     ![Untitled-8cd4f0b2-16a6-4569-9e87-81928555b700](https://user-images.githubusercontent.com/47180088/66732937-c8a1d700-ee98-11e9-8288-3a4de771f7f0.png)
 
     - This page shows past fever time records.
-    - Display cumulative bar graph (x = time unit(day, week ,month), y = fever time) that is composed with fever time of each category per time unit.
-    - Each bar is color coded by category.
+    - Display cumulative bar graph (x = time unit(day, week ,month), y = time) showing how much time the user was in fever mode and the total time the user was using our detection service
+    - Fever time colored in red, additional unconcentrated time colored in black
     - Time unit selecting button (Daily, Weekly, Monthly) exist on top of graph.
+    - User can select date from the Calendar.
     - Small Print and save button at the side of graph.
-    - There are 'Left arrow' and 'right arrow' buttons on the bottom of graph.
+    - Below the graph, shows the percentage of used category by pie graph
+    - For Daily mode, you can see history details by log records.
     - If the user clicks those two buttons, he/she can view graph for different time periods.
 
 9. **Friend page**
@@ -92,29 +96,32 @@ System Architecture
 
     ![Friending_list-45dd501b-7984-4ed1-991e-fcfe2e6ab931](https://user-images.githubusercontent.com/47180088/66732929-c6d81380-ee98-11e9-98fb-c566e056a761.png)
 
-    - This page shows list of groups the user is in, user's friend and friend invitation.
-    - Group list is shown in the center while information related to friend management is at the right side.
+    - This page shows list of groups the user is in, user's friend and friend requests.
+    - Group list is shown in the center while information related to friend management is at the right side bar.
     - Group list displays group's name, member count and member's Nickname who is top of the leaderboard.
-    - Above group list exist two button "Add Group" to make new group and "Add friend" to send invitation to new friend
-    - The User can switch from viewing friends to friend invitation by clicking Friending list.
-    - Friend list shows all friends name and by clicking their name the user will be redirected to **FriendData page**.
-    - In Friend List, beside friend's name there will be delete friend button displayed as x mark. By pressing this button the friend will be removed from the user's friend list and also the user will be removed from the friend's friend list.
-    - Invitation on Friending list have to options either to accept or decline by pressing check or x mark respectively.
+    - Above group list exist two buttons "Add Group" to make new group and "Add friend" to send invitation to new friend
+    - The User can switch from viewing friends to friend invitation by clicking 'Requests'.
+    - Friend list shows all friends name and by clicking their badge, the user will be redirected to **FriendData page**.
+    - If friend doesn't allow to show data, the badge color becomes gray.
+    - In Friend List, beside friend's name there will be delete friend button . By pressing this button the friend will be removed from the user's friend list and also the user will be removed from the friend's friend list.
+    - Invitation on Friending list have 2 options. Either to accept or decline by pressing check or x mark respectively.
 10. **GroupDetail page**
 
     ![Group_detail-06a1ceb8-ed96-4967-a0ef-bb4cc301c67c](https://user-images.githubusercontent.com/47180088/66732932-c770aa00-ee98-11e9-9b96-95e07ae512c6.png)
 
     - Group page displays Fever time Leaderboard and Group comments.
-    - Group name can be duplicate.
     - Group leaderboard displays rank of each member and shows their weekly fever time.
+    - User can click arrow to view past leaderboards
+    - User can click group member in leaderboard to navigate to group member's **Data page**
     - Comment shows author nickname and content.
-    - Comment display section have multiple pages and by clicking page number below comment section the user can navigate through comment list.
+    - Comment author can delete or edit their own comment
     - By typing new comment in new comment section and by pressing send comment is added to comment list.
 11. **FriendData page**
     ![Friend_data-b065157a-1031-4a4a-81b2-d37ede6717b5](https://user-images.githubusercontent.com/47180088/66732945-ca6b9a80-ee98-11e9-9cfd-36f3710a1015.png)
 
-    - This page displays friends's past fever data.
+    - This page displays friends's fever data.
     - This page is exactly same as **MyData page**.
+    - View is not allowed if the user(friend) did not allow show data in **MyAccount page**
 
 
 3.Controller
