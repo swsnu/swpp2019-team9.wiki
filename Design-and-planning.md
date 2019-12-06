@@ -1,6 +1,7 @@
 Change history
 -------
 Rev. 1.0.0 2019-10-14 - initial version
+<br>
 Rev. 1.1.0 2019-12-06 - final version
 
 System Architecture
