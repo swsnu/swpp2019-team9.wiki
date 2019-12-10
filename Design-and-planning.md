@@ -231,39 +231,26 @@ Design Details
     - moveRightInterval()
         - Move the graph to right time interval.
 10. **Friend Bar**
-    - getFriendList()
+    - onGetFriendList()
         - get friend list to render
-            - Uses /api/friend_real GET : returns friend list of User
-    - getFriendingList()
-        - get friending list to render
-    - viewFriendData()
-        - When friend name is clicked then redirect to Friend Data URL page.
-    - acceptFriendReq()
+            - Uses /api/friend/request GET, /api/friend/real/ GET : returns friend and request list of User
+    - clickMyFriends()
+        - Show friend list
+    - clickFriendlingList()
+        - Show request list
+    - clickAcceptRequest()
         - accept friend request
-            - Use api/friend_request DELETE : to Delete handled friend request
-            - Use /api/friend_real POST : Add newly accepted friend to friend list
-    - declineFriendReq()
+            - Use /api/friend/real POST : Add newly accepted friend to friend list
+    - clickDeclineRequest()
         - Decline Friend Request
-            - Use api/friend_request DELETE : to Delete handled friend request
-    - clickFriendList()
-        - Change side bar to render Friend List
-    - clickFriendingList()
-        - Change sidebar to render Friending List
-    - clickDeleteFriend()
-        - Display warning popup when delete friend button is clicked
-    - sendDeleteFriend()
-        - Delete friend when delete is clicked in delete friend warning popup
-            - Use /api/friend_real DELETE  : Delete friend from friend list
-    - closePopUp()
-        - Close popup and re-render page
+            - Use api/friend/request/<str:to_nickname> DELETE : Delete handled friend request
     - clickAddFriend()
-        - Display add friend popup when clicked
-        - Popup takes friend ID as input
-    - sendFriendReq()
-        - When Send request is clicked send friend request
-            - Uses api/friend_request POST : add friend request
-        - if error code is received display error type in popup
-
+        - Show popup to insert friend nickname to send request
+    - clickDeleteReal()
+        - Show popup to confirm deleting a friend
+            - Use /api/friend/real/<str:nickname> DELETE: Delete real friend
+    - clickFriend()
+        - Go to friend's mydata page to check friend's history
 11. **GroupDetail page**
 
 	- checkIsGroup()
@@ -295,25 +282,15 @@ Design Details
 	    - Comment made by the user is edited with an edit mark shown beside the comment
 	    - api/group_comment PUT method is called to modify the comment in database
 
-12. **FriendData page**
+12. **Friends page**
 
-	- checkIsFriend()
-	    - check if user is a friend
-	    - Uses /api/check_friend GET
-	    - if not a friend and logged in redirect to group list page
-	- getFriendData()
-	    - Call /api/fever_history GET.
-	    - Get all history of the friend.
-	- createBarGraph()
-	    - Draw a bar graph with selected data.
-	- clickTimeUnit()
-	    - Change time unit(day, week, month) of the bar graph.
-	    - Process the history data according to each time unit for graph.
-	- moveLeftInterval()
-	    - Move the graph to left time interval.
-	- moveRightInterval()
-	    - Move the graph to right time interval.
-
+	- onGetGroupList()
+	    - Uses /api/group/ GET : Get groups user is joined in
+	- clickAddGroup()
+	    - Show popup for user to create a group.
+            - Uses /api/group/ POST: Create a new group
+	- goGroup()
+	    - Goes to group detail page of specific group
 13. **Group List**
 
 	- getGroupList()
