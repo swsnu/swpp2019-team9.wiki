@@ -35,7 +35,7 @@ System Architecture
     - Can go to **SignUp page** if the user doesn't have an ID
 3. **SignUp page**
 
-    ![-9e3353fb-2b74-4901-8a53-e900d6ba8a62](https://user-images.githubusercontent.com/47180088/66732942-c9d30400-ee98-11e9-9b28-535fb1440e6d.png)
+    ![image](https://user-images.githubusercontent.com/47180088/70687945-ef8f5480-1cf3-11ea-9519-9de15227b7a9.png)
     - User can sign up if they don't have an ID.
     - Users need to make an unique ID and Nickname that doesn't match with others.
     - Users can make nicknames to give short expression of themselves to  their friends.
@@ -108,21 +108,19 @@ System Architecture
     - Invitation on Friending list have 2 options. Either to accept or decline by pressing check or x mark respectively.
 10. **GroupDetail page**
 
-    ![Group_detail-06a1ceb8-ed96-4967-a0ef-bb4cc301c67c](https://user-images.githubusercontent.com/47180088/66732932-c770aa00-ee98-11e9-9b96-95e07ae512c6.png)
+    ![image](https://user-images.githubusercontent.com/47180088/70687856-b3f48a80-1cf3-11ea-8cd2-8209f687ef3c.png)
+ 
+    ![image](https://user-images.githubusercontent.com/47180088/70687876-beaf1f80-1cf3-11ea-970d-1738328f0fcb.png)
+    
 
     - Group page displays Fever time Leaderboard and Group comments.
     - Group leaderboard displays rank of each member and shows their weekly fever time.
     - User can click arrow to view past leaderboards
-    - User can click group member in leaderboard to navigate to group member's **Data page**
+    - User can select tag to specify tag that user wants to view in leaderboard
+    - User can click group member in leaderboard to navigate to group member's **Data page**  
     - Comment shows author nickname and content.
     - Comment author can delete or edit their own comment
     - By typing new comment in new comment section and by pressing send comment is added to comment list.
-11. **FriendData page**
-    ![Friend_data-b065157a-1031-4a4a-81b2-d37ede6717b5](https://user-images.githubusercontent.com/47180088/66732945-ca6b9a80-ee98-11e9-9cfd-36f3710a1015.png)
-
-    - This page displays friends's fever data.
-    - This page is exactly same as **MyData page**.
-    - View is not allowed if the user(friend) did not allow show data in **MyAccount page**
 
 
 3.Controller
