@@ -11,13 +11,13 @@ System Architecture
 - In each page, the component request the necessary data through api using http request. At this time, axios library is used.
 - When api is requested, logic codes written in model units are executed in django. The necessary storage data is called by accessing the database using mysql.
 
-1.Model
+Model
 ---------
 ![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
 - The figure above shows the model ERD(Entity Relationship Diagram) used as a unit in django.
 - Each relation is expressed in table units. Each table is represented in django models
 
-2.View
+View
 ------
 - The figures below describe the UI and function of each button on each view page.
 1. **Landing page**
