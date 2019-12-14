@@ -6,7 +6,7 @@ Rev. 1.1.0 2019-12-06 - final version
 
 System Architecture
 --------
-![Untitled-7a0c4241-10ec-4b64-95f0-84dc20f3b852](https://user-images.githubusercontent.com/47180088/66732936-c8a1d700-ee98-11e9-9485-1388b95be680.png)
+![Untitled-7a0c4241-10ec-4b64-95f0-84dc20f3b852](https://user-images.githubusercontent.com/8779296/70844601-1205a700-1e87-11ea-8de7-c06b35d31f85.png)
 - When the client connects to our url, they see the view implemented by react.
 - In each page, the component request the necessary data through api using http request. At this time, axios library is used.
 - When api is requested, logic codes written in model units are executed in django. The necessary storage data is called by accessing the database using mysql.
