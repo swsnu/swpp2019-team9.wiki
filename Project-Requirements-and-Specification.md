@@ -1,6 +1,8 @@
 Change history
 ============
 Rev. 1.0 2019-10-02 - initial version
+<br>
+Rev. 1.1 2019-12-14 - final version
 
 Project Abstract
 ==============
@@ -430,36 +432,7 @@ User Stories
 
     - Iteration : Sprint 2
 
-### Feature 18: Delete the account
-    - Actor : User
-    - Precondition : The user is logged in.
-    - Trigger : 'Delete my account' button is clicked.
-    - Scenario
-        1. The user has to insert the password to delete account.
-        2. After confirm is clicked. One more confirmation message is shown.
-        3. After Yes is clicked, Deleting account is over.
-    - Exceptions : Wrong password
-    - Acceptance Test:
-
-        Given I am logged in on my account page.
-
-        When I click 'delete my account' button.
-
-        Then I can see 'insert your password to delete your account' message.
-
-        When I click 'confirm' button.
-
-        Then I can see 'Are you sure?' message.
-
-        When I click 'Yes' button.
-
-        Then I can see 'The account is deleted' message.
-
-        And I go back to main page.
-
-    - Iteration : Sprint 2
-
-### Feature 19: Changing User information
+### Feature 18: Changing User information
     - Actors : User
     - Precondition: User is logged in to site
     - Trigger: User press confirm change
@@ -482,6 +455,22 @@ User Stories
 
     - Iteration : Sprint 3
 
+### Feature 19: Changing Show data status
+    - Actors : User
+    - Precondition: User is logged in to site
+    - Trigger: User press confirm change
+    - Scenario
+        1. User disables the show data checkbox
+        2. Other users can't see the user's history
+        
+    - Exceptions: When other users go to the user's data by url
+    - Acceptance Test:
+
+        Given the user changes the checkbox
+
+        User's showdata status will be changed to enabled or disabled
+
+    - Iteration : Sprint 4
 User Interface Requirements
 ============
 ![Alt text](https://user-images.githubusercontent.com/47180088/66024454-de290f80-e52e-11e9-827e-9c35f74ea749.png)
