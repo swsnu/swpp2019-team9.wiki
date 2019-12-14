@@ -54,6 +54,7 @@ System Architecture
     - This page is for starting fever time record.
     - Display three inputs of 'Goal Time', 'Category' and 'Tag'. Then press 'Go Fever' button.
     - If the user types goal time and selects category (and add tag) then clicks 'Go fever' button, navigate to the **FeverMode page**.
+    - Tag is optional.
 6. **FeverMode page**
 
     ![fevermode](https://user-images.githubusercontent.com/8779296/70844699-0f578180-1e88-11ea-9cb7-cb651d805bef.png)
@@ -66,6 +67,7 @@ System Architecture
 
     - This page records the fever status and proceeds with the guidance.
     - There is a button to turn on/off my live camera screen.
+    - There is a button to turn on/off the hide mode. If hide mode  turn on, the time will be shown only.
     - There is a button to turn notifications on /off when service detect that I am not focused.
     - In the bottom, updates my captured image to the screen once per minute.
     - In the upper right corner, the progress of the fevermode is shown.
@@ -167,10 +169,8 @@ Design Details
         - user logs out and goes to landing page
 
 2. **Landing page**
-    - clickNextImage()
-        - see the next preview image
-    - clickPreviousImage()
-        - see the previous preview image
+    - getTop3()
+        - call GET /api/fever_top_list/ api.
 3. **LogIn page**
     - clickLogin()
         - check user's ID and password and get logged in if they are valid
@@ -188,51 +188,65 @@ Design Details
         - check if same Nickname is in user database, and if password is valid by using api/user GET method
         - If any of these inputs fail to be valid,  give an error message showing what was wrong
         - If all inputs are valid, change user's information in the database using api/user PUT method. Also, give a message that user information was successfully modified.
+    - clicktoggle()
+        - call PUT /api/user/social/ to change whether the user will show data
 6. **FeverStart page**
+    - changeGoalTime(value)
+        - Set state given goal time.
+    - changeEtcCategory(value)
+        - Set state given EtcCategory(tag).
+    - changeCategory(value)
+        - Set state given Category.
+    - onAlarmMessage(message)
+        - Show alarm message with given message.
+    - clickAlarmClose()
+        - Close alarm message window.
     - startFever()
         - Try start fever with given goal time and category.
-        - Call api / fever_history on POST
         - Get hid as response and Navigate '/fevermode' + hid page.
 
 7. **FeverMode page**
 
-    - goFevermode()
-        - Go to the fevermode page which starts recording after 5 seconds.
+    - clickSkip()
+        - Go to the fevermode page which starts recording after 10 seconds.
     - checkPrevFeverNotEnd()
         - Check if there is a feverhistory that has not been terminated before. Call api / fever_exception on GET using hid.
         - If there is a not-end fevertime, it will be prompted with a pop-up to continue or end it.
+    - onCheckDisplay()
+        - Turn on / off hide mode screen.
+    - clickDisplayModeEnd()
+        - Turn off hide mode screen.
+    - onCheckAlarm()
+        - Turns the alarm display mode on and off when I'm not focused.
+    - clickClose()
+        - Close the alarm mode popup.
+    - clickConfirm()
+        - Turns the alarm mode on.
     - clickShowCamera()
         - Turn on / off show my current camera screen.
-    - clickAlarmOnOff()
-        - Turns the alarm display mode on and off when I'm not focused.
-    - updateProgressTime()
-        - Increases the progress time by 1 second.
-    - sendProgressImage()
-        - Captures my current screen and updates the image on the page screen. Then send the screenshot to / api / fever_progress on POST.
-    - getFeverRate()
-        - Call / api / fever_progress on GET. Once every 10 minutes, get the last 10 minutes of fever rate(concentrated rate).
-    - clickEndFever()
+    - clickEnd()
         - End the current fever. Call /api/fever_history on PUT. Then go to the **FeverEnd page**.
+    - capture()
+        - Captures my current screen and updates the image on the page screen. Then send the screenshot to /api/fever_progress on POST.
 8. **FeverEnd page**
-    - clickRestartFever()
-        - Move to the **FeverStart page**.
-    - getFeverHistory()
-        - Call / api / fever_history on GET.
-        - Get information of previous fever.
+    - NONE
 9. **MyData page**
+    - categFunc(selectCateg)
+        - convert selected category from 0~3 to string
     - getMyData()
-        - Call (/api) / fever_history on GET.
-        - Get all history of the user.
-    - createBarGraph()
-        - Draw a bar graph with selected data.
-        - Each bar is color coded by category.
-    - clickTimeUnit()
-        - Change time unit(day, week, month) of the bar graph.
-        - Process Mydata according to each time unit for graph.
-    - moveLeftInterval()
-        - Move the graph to left time interval.
-    - moveRightInterval()
-        - Move the graph to right time interval.
+        - Call each function matched with D/W/M
+        - If the user don't have authorization, go back to the previous page.
+    - getFeverData_D/W/M
+        - Call api / fever_data_D/W/M on POST using user_id, selectDate and selectCategory.
+        - get Data for the graph and the information.
+    - onChangeCalendar(selectDate)
+        - Set state with the selectDate from calendar.
+    - clickDaily(), clickWeekly(), clickMonthly()
+        - Set state with the selected mode(D/W/M)
+        - And then, call getFeverData()
+    - clickAll(), clickStudy(), clickWork(), clickRead(), clickEtc()
+        - Set state with the selected category
+        - And then, call getFeverData()
 10. **Friend Bar**
     - onGetFriendList()
         - get friend list to render
@@ -255,35 +269,40 @@ Design Details
     - clickFriend()
         - Go to friend's mydata page to check friend's history
 11. **GroupDetail page**
-
-	- checkIsGroup()
-	    - checks if the user is in the group by using api/group_check GET. If not, redirect to friends page.
-	- getMemberList()
-	    - get all members and their records for the leaderboard in the group using api/group_member  GET method
-	- getCommentList()
-	    - get all comments in the group using api/group_comment GET method
-	- clickInviteFriend()
-	    - If clicked, a page with checkboxes of all of your friends pop up for the user to select friends they want to invite
-	- closePopUp()
-	    - If 'Cancel' is clicked, no change is made and popup is closed
-	- sendInviteFriend()
-	    - if 'Invite Friends' is clicked with some checkboxes selected, selected friends are invited to the group with a success message
-	    - To get the user's friends list, api/friend_real GET method is called.
-	    - To add group members in the database, api/group_member POST method is called
-	- clickExitGroup()
-	    - Gives a confirm message whether the user is sure to exit the group.
-	- clickExitConfirm()
-	    - If user clicks confirm in popup, user exits from group.
-	    - api/group_member DELETE method is called to erase user from the database. If there was only one user in the group, the group is erased from the database
-	- clickCreateComment()
-	    - Comment showing the author, created date, and content is created in the group
-	    - api/group_comment POST method is called to create the comment in database.
-	- clickDeleteComment(comment)
-	    - Comment made by the user is deleted from the page
-	    - api/group_comment DELETE method is called to erase comment in database
-	- clickEditComment(comment)
-	    - Comment made by the user is edited with an edit mark shown beside the comment
-	    - api/group_comment PUT method is called to modify the comment in database
+    - checkinfo()
+        - checks if the user is in the group by using api/group/social/<int:group_id>/ GET. If not, redirect to Group list page.
+    - getLeaderboard()
+        - get total weekly fevertime info of all group member for leaderboard using api/group/leaderboard/<int:group_id>/<int:week_delta>/<str:fever_tag>/ GET method
+    - clickInviteFriend()
+        - If clicked, a page with checkboxes of all of your friends pop up for the user to select friends they want to invite
+        - To get the user's friend not in group api/group/group_add/<int:group_id> GET method is called.
+    - clickClose()
+        - If 'Cancel' is clicked, no change is made and popup is closed. It reset all state to initial state.
+    - sendInviteFriend()
+        - if 'Invite Friends' is clicked with some checkboxes selected, selected friends are invited to the group with a success message
+        - To add group members in the database, api/group/group_members/<int:group_id>/ POST method is called
+    - clickExitGroup()
+        - Gives a confirm message whether the user is sure to exit the group.
+    - clickExitConfirm()
+        - If user clicks confirm in popup, user exits from group.
+        - api/group/group_members/<int:group_id>/ DELETE method is called to erase user from the database. If 
+there this user was last in the group, the group is erased from the database
+    - clickfriendName(name)
+        - When Friend is check during adding new member, name of friend is added to a List
+        - When Clicked again it removes the name from the list
+    - clickPrevMonth()
+        - week_delta += 4 and refresh leaderboard using getLeaderboard()
+    - clickPostMonth()
+        - week_delta -= 4 and refresh leaderboard using getLeaderboard()
+        - if week_delta < 0 it is set to 0.
+    - clickPrevWeek()
+        - week_delta += 1 and refresh leaderboard using getLeaderboard()
+    - clickPostWeek()
+        - week_delta -= 1 and refresh leaderboard using getLeaderboard()
+        - if week_delta < 0 it is set to 0.
+    - tagSearch()
+        - refresh leaderboard with current tag using getLeaderboard()
+        - if empty it sends "All" tag
 
 12. **Friends page**
 
@@ -310,6 +329,30 @@ Design Details
 	- viewGroupDetail()
 	    - Redirect to group detail page when group name is clicked
 
+14. **Commnet Section**
+    - getCommentList()
+        - get all comments in the group using api/comment/<int:group_id>/ GET method
+    - clickClose()
+        - Close all popup and reset the state to initial value
+    - clickCreateComment()
+        - Comment with author, created date, and content is created
+        - api/comment/<int:group_id>/ POST method is called to create the comment in database.
+    - clickDeleteComment(comment_id)
+        - comment deletion warning popup is shown when clicked
+        - ID of clicked comment is added to the state
+    - confirmDeleteComment()
+        - In Comment deletion popup if confirm is clicked it delete the comment from the database
+        - uses /api/comment/delete/<int:comment_id>/ delete
+    - clickEditComment(comment_id)
+        - Opens up edit comment popup when an edit mark shown beside the comment is clicked
+        - it stores comment id of selected comment and content of it
+    - confirmEditComment()
+        - Edit the content of selected comment and save the change in database
+        - uses  api/comment/<int:group_id>/ PUT
+    - CommentOwner(author_name)
+        - check if user is comment owner
+    - Commentdisable()
+        - Check if comment is empty. if empty disable comment post button
 ### Frontend Relations
 
 ![frontend_navigation](https://user-images.githubusercontent.com/8779296/70844685-0cf52780-1e88-11ea-8b12-395cd6056a80.jpg)
@@ -351,3 +394,6 @@ All APIs will be tested. We will test our simple use cases(login, fever, and tic
 ### Acceptance & Integration Testing
 
 We will use Travis CI for automatic continuous integration test.
+
+### Load Testing
+We will test load testing of django APIs using  Locust load management tool.
