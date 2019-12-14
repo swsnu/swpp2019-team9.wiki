@@ -22,47 +22,47 @@ System Architecture
 - The figures below describe the UI and function of each button on each view page.
 1. **Landing page**
 
-    ![-978cb144-3b24-4577-b586-19803ae3cffb](https://user-images.githubusercontent.com/47180088/66732943-c9d30400-ee98-11e9-9928-7f1ca9d6d2ac.png)
+    ![-978cb144-3b24-4577-b586-19803ae3cffb](https://user-images.githubusercontent.com/8779296/70844629-5abd6000-1e87-11ea-8036-28be7a69d69e.png)
 
     - First page when user accesses fever time. Users are redirected to this page when they try to use fever time service without having an account
     - Users without an account can go to **Login page**, **SignUp page**, and have a view of **FeverStart page**
     - Top 3 users with highest fever time are shown in main page
 2. **LogIn page**
 
-    ![-9733375e-d67b-4c36-984a-7794f882fbe2](https://user-images.githubusercontent.com/47180088/66732944-c9d30400-ee98-11e9-8974-51e8bdd28a9d.png)
+    ![-9733375e-d67b-4c36-984a-7794f882fbe2](https://user-images.githubusercontent.com/8779296/70844635-64df5e80-1e87-11ea-85b4-0020ad7c1b08.png)
 
     - Can log in to the site and get authority for using our service
     - Can go to **SignUp page** if the user doesn't have an ID
 3. **SignUp page**
 
-    ![image](https://user-images.githubusercontent.com/47180088/70687945-ef8f5480-1cf3-11ea-9519-9de15227b7a9.png)
+    ![image](https://user-images.githubusercontent.com/8779296/70844703-0ff01800-1e88-11ea-9526-0d632f89d528.png)
     - User can sign up if they don't have an ID.
     - Users need to make an unique ID and Nickname that doesn't match with others.
     - Users can make nicknames to give short expression of themselves to  their friends.
     - Users need to check some agreements in order to sign up.
 4. **MyAccount page**
 
-    ![-0b7fd71b-62f8-429d-88ef-b6191558c537](https://user-images.githubusercontent.com/47180088/66732866-8a0c1c80-ee98-11e9-8cf0-6b17817e609a.png)
+    ![-0b7fd71b-62f8-429d-88ef-b6191558c537](https://user-images.githubusercontent.com/8779296/70844702-0f578180-1e88-11ea-93df-fcf3792925f3.png)
 
     - In myaccount page, users can change their nickname or password.
     - Users can't change their ID
     - Users can check whether they will allow others to view their records.
 5. **FeverStart page**
 
-    ![Untitled-d7900d0d-4a3c-49d5-beb6-40b7d04fc5c6](https://user-images.githubusercontent.com/47180088/66732940-c93a6d80-ee98-11e9-9783-ca1c6974a404.png)
+    ![Untitled-d7900d0d-4a3c-49d5-beb6-40b7d04fc5c6](https://user-images.githubusercontent.com/8779296/70844701-0f578180-1e88-11ea-9992-c0b221acef00.png)
 
     - This page is for starting fever time record.
     - Display three inputs of 'Goal Time', 'Category' and 'Tag'. Then press 'Go Fever' button.
     - If the user types goal time and selects category (and add tag) then clicks 'Go fever' button, navigate to the **FeverMode page**.
 6. **FeverMode page**
 
-    ![Untitled-3d512280-7495-47f0-9a15-c985efaecf87](https://user-images.githubusercontent.com/47180088/66733259-ea4f8e00-ee99-11e9-884e-655eac168ac2.png)
+    ![fevermode](https://user-images.githubusercontent.com/8779296/70844699-0f578180-1e88-11ea-9cb7-cb651d805bef.png)
 
     - Give the Guide to adjust user's position for 10 seconds before starting fever. Or they can press skip to move on
     - After 10 seconds, the page automatically switches to fevermode.
 
 
-    ![Untitled-b9380d75-53fa-49ad-94ec-51777d6b6174](https://user-images.githubusercontent.com/47180088/66732939-c93a6d80-ee98-11e9-9794-7dc49fe1e6e5.png)
+    ![fevermode2](https://user-images.githubusercontent.com/8779296/70844697-0f578180-1e88-11ea-867b-872f925cfb38.png)
 
     - This page records the fever status and proceeds with the guidance.
     - There is a button to turn on/off my live camera screen.
@@ -72,14 +72,17 @@ System Architecture
     - If the 'End Fever' button is pressed, exit fever and go to the **FeverEnd page**.
 7. **FeverEnd page**
 
-    ![Untitled-73a73f68-75bf-4a04-99a9-094d3a11bcda](https://user-images.githubusercontent.com/47180088/66732938-c8a1d700-ee98-11e9-8bfc-929806831eeb.png)
+    ![feverend](https://user-images.githubusercontent.com/8779296/70844695-0ebeeb00-1e88-11ea-9034-bac9b2cf6739.png)
 
     - This page shows fever time information when user clicks 'End Fever' button in the **FeverMode page**.
     - Display 'Total time', 'Fever time', and 'Avg Fever rate' from when user clicks 'Go Fever' button to 'End Fever' button.
     - If the user clicks 'Restart Fever' button, navigate to the **FeverStart page**.
 8. **MyData page**
+    ![mydata1](https://user-images.githubusercontent.com/8779296/70844694-0ebeeb00-1e88-11ea-917e-f9f43f4a0310.png)
+    ![mydata2](https://user-images.githubusercontent.com/8779296/70844693-0ebeeb00-1e88-11ea-8c16-327b5704fc2f.png)
+    ![mydata3](https://user-images.githubusercontent.com/8779296/70844692-0e265480-1e88-11ea-9203-579f7b5c74a0.png)
 
-    ![Untitled-8cd4f0b2-16a6-4569-9e87-81928555b700](https://user-images.githubusercontent.com/47180088/66732937-c8a1d700-ee98-11e9-8288-3a4de771f7f0.png)
+
 
     - This page shows past fever time records.
     - Display cumulative bar graph (x = time unit(day, week ,month), y = time) showing how much time the user was in fever mode and the total time the user was using our detection service
@@ -93,9 +96,8 @@ System Architecture
 
 9. **Friend page**
 
-    ![Friend_page-cbfaa993-33ef-48ac-bd6c-5fdfb103e396](https://user-images.githubusercontent.com/47180088/66732927-c6d81380-ee98-11e9-96fa-f63efe5d432d.png)
+    ![friend](https://user-images.githubusercontent.com/8779296/70844691-0e265480-1e88-11ea-88b6-a4444bab0485.png)
 
-    ![Friending_list-45dd501b-7984-4ed1-991e-fcfe2e6ab931](https://user-images.githubusercontent.com/47180088/66732929-c6d81380-ee98-11e9-98fb-c566e056a761.png)
 
     - This page shows list of groups the user is in, user's friend and friend requests.
     - Group list is shown in the center while information related to friend management is at the right side bar.
@@ -108,10 +110,7 @@ System Architecture
     - Invitation on Friending list have 2 options. Either to accept or decline by pressing check or x mark respectively.
 10. **GroupDetail page**
 
-    ![image](https://user-images.githubusercontent.com/47180088/70687856-b3f48a80-1cf3-11ea-8cd2-8209f687ef3c.png)
- 
-    ![image](https://user-images.githubusercontent.com/47180088/70687876-beaf1f80-1cf3-11ea-970d-1738328f0fcb.png)
-    
+    ![leaderboard](https://user-images.githubusercontent.com/8779296/70844690-0d8dbe00-1e88-11ea-80c5-d63be6ce863c.png)
 
     - Group page displays Fever time Leaderboard and Group comments.
     - Group leaderboard displays rank of each member and shows their weekly fever time.
@@ -121,8 +120,14 @@ System Architecture
     - Comment shows author nickname and content.
     - Comment author can delete or edit their own comment
     - By typing new comment in new comment section and by pressing send comment is added to comment list.
+10. **FriendData page**
 
+    ![frienddata](https://user-images.githubusercontent.com/8779296/70844689-0d8dbe00-1e88-11ea-8ca7-d32b4e9f3cda.png)
+!
 
+    - This page displays friends's past fever data.
+    - This page is exactly same as MyData page.
+    - Checks if viewer is authorized to see data
 3.Controller
 -------------
 
@@ -131,7 +136,7 @@ System Architecture
 Design Details
 -------------
 ### Frontend Design
-![1-d93238eb-15e2-4f49-8d22-bce7d5fb8194](https://user-images.githubusercontent.com/47180088/66732941-c93a6d80-ee98-11e9-811d-4ac53b9a450d.jpg)
+![Frontend_components](https://user-images.githubusercontent.com/8779296/70844686-0d8dbe00-1e88-11ea-8d89-2d9099cca847.jpg)
 ### Frontend Detail
 1. **Common Headers**
 
@@ -307,7 +312,7 @@ Design Details
 
 ### Frontend Relations
 
-![Frontend_Relations-dc372d73-61df-43ca-ad9c-7cc80c20aa6c](https://user-images.githubusercontent.com/47180088/66732930-c770aa00-ee98-11e9-87f9-687eb265c386.jpg)
+![frontend_navigation](https://user-images.githubusercontent.com/8779296/70844685-0cf52780-1e88-11ea-8b12-395cd6056a80.jpg)
 
 ### Backend detail
 
