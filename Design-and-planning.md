@@ -17,6 +17,9 @@ Model
 - The figure above shows the model ERD(Entity Relationship Diagram) used as a unit in django.
 - Each relation is expressed in table units. Each table is represented in django models
 
+One user can have multiple fever_history. A fever_history is created by analyzing the records of multiple fever_progresses.
+A user can also make several friends. A user can also belong to multiple groups. In addition, several group members can belong to a group. Several comments can be made in a group.
+
 View
 ------
 - The figures below describe the UI and function of each button on each view page.
@@ -331,7 +334,7 @@ there this user was last in the group, the group is erased from the database
 	- viewGroupDetail()
 	    - Redirect to group detail page when group name is clicked
 
-14. **Commnet Section**
+14. **Comment Section**
     - getCommentList()
         - get all comments in the group using api/comment/<int:group_id>/ GET method
     - clickClose()
@@ -358,14 +361,6 @@ there this user was last in the group, the group is erased from the database
 ### Frontend Relations
 
 ![frontend_navigation](https://user-images.githubusercontent.com/8779296/70844685-0cf52780-1e88-11ea-8b12-395cd6056a80.jpg)
-
-### Backend detail
-
-![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
-The following is the ERD of the designed DB. 
-
-One user can have multiple fever_history. A fever_history is created by analyzing the records of multiple fever_progresses.
-A user can also make several friends. A user can also belong to multiple groups. In addition, several group members can belong to a group. Several comments can be made in a group.
 
 Implementation Plan
 -----------
@@ -398,4 +393,4 @@ All APIs will be tested. We will test our simple use cases(login, fever, and tic
 We will use Travis CI for automatic continuous integration test.
 
 ### Load Testing
-We will test load testing of django APIs using  Locust load management tool.
+We will test load testing of django APIs using  Locust load management tool. By this test, we found bottlenecks of our backend design and optimized it by using db index, select_related function, and caching.
