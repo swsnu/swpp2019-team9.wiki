@@ -11,6 +11,15 @@ System Architecture
 - In each page, the component request the necessary data through api using http request. At this time, axios library is used.
 - When api is requested, logic codes written in model units are executed in django. The necessary storage data is called by accessing the database using mysql.
 
+Fever classification Algorithm
+--------
+![image](https://user-images.githubusercontent.com/8779296/70974336-d9660780-20ea-11ea-8e74-b756964b00ec.png)
+- There are three processes for fever.
+- First, face is detected.
+- Second, it detects cell phone objects. If the phone is detected, it do not fever.
+- Third, detect the emotion of the face. The emotion should be neural enough.
+- If three conditions are satisfied, it is determined to be fever.
+
 Model
 ---------
 ![Untitled-0c29edd7-010a-40bf-9fe0-02dc763e4171](https://user-images.githubusercontent.com/47180088/66732933-c770aa00-ee98-11e9-9cd4-fe2818300f1f.png)
