@@ -403,12 +403,13 @@ We will use Travis CI for automatic continuous integration test.
 
 ### Load Testing
 We will test load testing of django APIs using  Locust load management tool. By this test, we found bottlenecks of our backend design and optimized it by using db index, select_related function, and caching.
-![loadtest-1](https://user-images.githubusercontent.com/43872798/71077433-c0cd1e80-21ca-11ea-8249-614991da6f49.png)
-![loadtest-2](https://user-images.githubusercontent.com/43872798/71077434-c165b500-21ca-11ea-9a46-647164f2bc5a.png)
-![loadtest-3](https://user-images.githubusercontent.com/43872798/71077435-c165b500-21ca-11ea-9ee1-aa6962e21dbc.png)
-![loadtest-4](https://user-images.githubusercontent.com/43872798/71077436-c165b500-21ca-11ea-8944-cfb2f0063ffb.png)
-![loadtest-5](https://user-images.githubusercontent.com/43872798/71077437-c165b500-21ca-11ea-8b36-7f5145df449c.png)
 * Used Locust to run load test
 Fever : 500 clients, 200 history per client, 
 Group : 50 clients, 100 history per client, 19 Groups with 100 members
-* Optimized version was at least 100 times faster (at 95%ile
+* Optimized version was at least 100 times faster (at 95%ile)
+
+![loadtest-1](https://user-images.githubusercontent.com/43872798/71077433-c0cd1e80-21ca-11ea-8249-614991da6f49.png =250x)
+    ![loadtest-2](https://user-images.githubusercontent.com/43872798/71077434-c165b500-21ca-11ea-9a46-647164f2bc5a.png)
+    ![loadtest-3](https://user-images.githubusercontent.com/43872798/71077435-c165b500-21ca-11ea-9ee1-aa6962e21dbc.png)
+    ![loadtest-4](https://user-images.githubusercontent.com/43872798/71077436-c165b500-21ca-11ea-8944-cfb2f0063ffb.png)
+    ![loadtest-5](https://user-images.githubusercontent.com/43872798/71077437-c165b500-21ca-11ea-8b36-7f5145df449c.png)
